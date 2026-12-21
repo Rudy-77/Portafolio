@@ -17,7 +17,7 @@ export default {
           700: "#3f4d8a",
           800: "#2b3870",
           900: "#1c2757",
-          950: "#141d44",
+          950: "#0b1130",
         },
         // Rosa de la cantera de Morelia: acento.
         cantera: {
