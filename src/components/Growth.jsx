@@ -31,7 +31,7 @@ export default function Growth() {
   return (
     <Section
       id="crecimiento"
-      title={tr("Siguiendo a crecer", "Still growing")}
+      title={tr("Sigo creciendo", "Still growing")}
       intro={tr(
         "Lo que ya uso, lo que estoy aprendiendo y lo que quiero aprender en la residencia.",
         "What I already use, what I'm learning, and what I want to learn during the residency."
