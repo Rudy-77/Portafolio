@@ -43,10 +43,10 @@ export function Bay({ index = 0, delay = null, className = "" }) {
     <svg viewBox={`0 0 ${BAY} ${H}`} aria-hidden="true" className={`block h-auto w-[calc(100%+1px)] max-w-none ${className}`}>
       <defs>
         <clipPath id={clip}>
-          <path d={archPath(cx, SPRING, R, H)} />
+          <path d={archPath(cx, SPRING, R, H + 6)} />
         </clipPath>
       </defs>
-      <rect width={BAY} height={H} fill={MORTAR} />
+      <rect width={BAY} height={H + 6} fill={MORTAR} />
       <g transform={`translate(${-(index % 2) * BAY} 0)`}>
         <Stones paths={wall} />
         <Stones paths={piers} />
@@ -70,11 +70,11 @@ export function Bay({ index = 0, delay = null, className = "" }) {
       <Buttress x={BAY} />
       {/* Intradós: el grosor del muro que se ve por dentro del arco */}
       <g clipPath={`url(#${clip})`}>
-        <path d={archPath(cx, SPRING, R, H)} fill={SHADE} />
+        <path d={archPath(cx, SPRING, R, H + 6)} fill={SHADE} />
         {joints.map((y) => (
           <path key={y} d={`M${cx + R - DEPTH - 4} ${y + 3}L${cx + R} ${y}`} stroke={MORTAR} strokeWidth="1.6" />
         ))}
-        <path d={archPath(cx - DEPTH, SPRING + 3, R, H)} className="fill-ink-50 dark:fill-ink-950" />
+        <path d={archPath(cx - DEPTH, SPRING + 3, R, H + 6)} className="fill-ink-50 dark:fill-ink-950" />
       </g>
     </svg>
   );

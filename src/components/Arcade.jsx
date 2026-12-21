@@ -41,7 +41,7 @@ export default function Arcade() {
                 transition={{ duration: 0.4, delay: delay + 0.8 }}
               >
                 <p className="display text-4xl text-cantera-700 dark:text-cantera-300 sm:text-5xl">{tr(h.value)}</p>
-                <p className="mt-2 px-1.5 text-xs leading-snug text-ink-700 dark:text-ink-200 sm:text-sm">{tr(h.label)}</p>
+                <p className="mt-2 px-1.5 text-balance text-xs leading-snug text-ink-700 dark:text-ink-200 sm:text-sm">{tr(h.label)}</p>
               </M.div>
             </li>
           );
