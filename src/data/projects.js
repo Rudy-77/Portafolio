@@ -102,15 +102,14 @@ export const projects = [
         es: "Dar seguimiento a pacientes crónicos en unidades de primer nivel de atención, priorizando a quien necesita revisión médica con reglas que se puedan explicar.",
         en: "Follow up chronic patients in primary-care units, prioritizing who needs medical review with rules that can be explained.",
       },
-      // TODO(paulo): describe con precisión el servicio de ML (el README del repo habla de reglas explicables, no de predicción clínica).
       contribution: {
-        es: "Full-stack: lógica de dominio, pruebas y servicio de ML. 24 commits propios; 15 son de pruebas y 7 de domain-core.",
-        en: "Full stack: domain logic, tests and the ML service. 24 commits of my own; 15 are tests and 7 are domain-core.",
+        es: "Full-stack: lógica de dominio, pruebas y servicio de ML. 24 commits propios; 15 son de pruebas y 7 de domain-core. Microservicio de ML en Python (FastAPI + scikit-learn): expone POST /predecir-riesgo y estima la probabilidad de descompensación de un paciente a partir de 17 variables (presión, glucosa, tendencias y adherencia). Es un panel extra, desactivable y marcado como no validado clínicamente; nunca dispara alertas por sí solo: las alertas salen de las reglas explicables (evaluateRisk), y si el servicio falla el tablero sigue funcionando.",
+        en: "Full stack: domain logic, tests and the ML service. 24 commits of my own; 15 are tests and 7 are domain-core. ML microservice in Python (FastAPI + scikit-learn): it exposes POST /predecir-riesgo and estimates a patient's probability of decompensation from 17 variables (blood pressure, glucose, trends and adherence). It is an extra panel that can be turned off and is labeled as not clinically validated; it never triggers alerts on its own: alerts come from the explainable rules (evaluateRisk), and if the service fails the dashboard keeps working.",
       },
       // TODO(paulo): agrega un resultado verificable (demo, evaluación, resultado del Innovation Fest).
       result: {
-        es: "Proyecto desarrollado en el Innovation Fest 2026. Resultado concreto por confirmar.",
-        en: "Project built at Innovation Fest 2026. Concrete outcome to be confirmed.",
+        es: "Proyecto desarrollado en el Innovation Fest 2026.",
+        en: "Project built at Innovation Fest 2026.",
       },
       note: {
         es: "Las migraciones, la API y los webhooks fueron sobre todo de César.",
