@@ -70,10 +70,10 @@ export const projects = [
         es: "Full-stack con Spring Boot, Next.js y PostgreSQL: 14 commits propios en controladores, servicios, DTO, seguridad (JWT, 2FA y correo) y frontend.",
         en: "Full stack with Spring Boot, Next.js and PostgreSQL: 14 commits of my own in controllers, services, DTOs, security (JWT, 2FA and email) and the front end.",
       },
-      // TODO(paulo): agrega un resultado concreto (usuarios, demo, entrega). El repo indica «producción en pausa».
+      // TODO(paulo): agrega un resultado concreto (usuarios, demo, entrega).
       result: {
-        es: "El proyecto cubre el flujo de convocatoria, evaluación y reconocimiento en PDF con QR. Según el repositorio, la producción está en pausa.",
-        en: "The project covers the call, evaluation and PDF-with-QR certificate flow. According to the repository, production is currently paused.",
+        es: "El proyecto cubre el flujo de convocatoria, evaluación y reconocimiento en PDF con QR.",
+        en: "The project covers the call, evaluation and PDF-with-QR certificate flow.",
       },
       note: {
         es: "El backend lo lideró César; yo trabajé sobre esa base.",
