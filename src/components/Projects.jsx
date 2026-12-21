@@ -14,7 +14,7 @@ const others = projects.filter((p) => !p.featured && p.id !== "ia");
 function Featured({ project: p, flip }) {
   const { tr } = useLang();
   return (
-    <li id={p.id} className="grid items-center gap-8 md:grid-cols-2 md:gap-14">
+    <li id={p.id} className="grid items-center gap-8 md:grid-cols-2 md:gap-14 lg:gap-16">
       <div className={flip ? "md:order-2" : ""}>
         <ProjectVisual project={p} />
       </div>

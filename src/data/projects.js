@@ -1,9 +1,15 @@
 // Datos de los proyectos. Cada texto visible es { es, en }.
 // Los commits son commits propios, sin merges (dato proporcionado por Paulo).
-// `featured` marca los proyectos destacados; `flow` son los pasos que muestra su ilustración.
+// `featured` marca los proyectos destacados.
 // Lo que no está verificado queda como TODO(paulo) con un texto neutro.
 
 import rutaSeguraMap from "../assets/rutasegura-mapa.webp";
+import kuniBoard from "../assets/capturas/kuni-tablero.webp";
+import kuniRecord from "../assets/capturas/kuni-expediente.webp";
+import kuniList from "../assets/capturas/kuni-censo.webp";
+import cfdiReview from "../assets/capturas/cfdi-revision.webp";
+import cfdiHome from "../assets/capturas/cfdi-tablero.webp";
+import cfdiQueue from "../assets/capturas/cfdi-bandeja.webp";
 import pxStats from "../assets/capturas/projexus-estadisticas.webp";
 import pxProjects from "../assets/capturas/projexus-proyectos.webp";
 import pxCalls from "../assets/capturas/projexus-convocatorias.webp";
@@ -102,15 +108,6 @@ export const projects = [
   {
     id: "kuni",
     featured: true,
-    // Fuente: ciclo del MVP en el README de Kuni.
-    flow: [
-      { es: "Alta y consentimiento", en: "Sign-up and consent" },
-      { es: "Receta y monitoreo", en: "Prescription and monitoring" },
-      { es: "Mensaje por WhatsApp", en: "WhatsApp message" },
-      { es: "Respuesta o vencimiento", en: "Reply or timeout" },
-      { es: "Alerta con reglas", en: "Rule-based alert" },
-      { es: "Revisión médica", en: "Medical review" },
-    ],
     year: 2026,
     title: "Kuni",
     period: { es: "sep 2026", en: "Sep 2026" },
@@ -125,7 +122,11 @@ export const projects = [
     stack: ["Next.js", "TypeScript", "Supabase"],
     demo: null,
     code: "https://github.com/EnrMar17/Kuni",
-    image: null,
+    shots: [
+      { src: kuniBoard, alt: { es: "Tablero del consultorio con pacientes ordenados por prioridad", en: "Clinic dashboard with patients sorted by priority" } },
+      { src: kuniRecord, alt: { es: "Expediente con mediciones, motivos de prioridad y calendario de tomas", en: "Patient record with measurements, priority reasons and medication calendar" } },
+      { src: kuniList, alt: { es: "Censo clínico con filtros por prioridad", en: "Patient list with priority filters" } },
+    ],
     case: {
       problem: {
         es: "Dar seguimiento a pacientes crónicos en unidades de primer nivel de atención, priorizando a quien necesita revisión médica con reglas que se puedan explicar.",
@@ -149,15 +150,6 @@ export const projects = [
   {
     id: "cfdi",
     featured: true,
-    // Fuente: README, descripción del repo y pantallas del gestor.
-    flow: [
-      { es: "Carga de XML, PDF o foto", en: "XML, PDF or photo upload" },
-      { es: "Lectura del CFDI", en: "CFDI reading" },
-      { es: "Validación", en: "Validation" },
-      { es: "Clasificación propuesta", en: "Suggested classification" },
-      { es: "Revisión del contador", en: "Accountant review" },
-      { es: "Resumen del periodo", en: "Period summary" },
-    ],
     year: 2026,
     title: { es: "Gestor de facturas CFDI", en: "CFDI invoice manager" },
     period: { es: "dic 2026", en: "Dec 2026" },
@@ -173,7 +165,11 @@ export const projects = [
     stack: ["Next.js", "TypeScript", "Tailwind CSS", "Supabase"],
     demo: null,
     code: "https://github.com/TonyMed12/gestor-cfdi",
-    image: null,
+    shots: [
+      { src: cfdiReview, alt: { es: "Revisión de una factura, con la confianza y el motivo de cada concepto", en: "Invoice review, with the confidence and reason for each item" } },
+      { src: cfdiHome, alt: { es: "Tablero con las facturas y documentos pendientes", en: "Dashboard with pending invoices and documents" } },
+      { src: cfdiQueue, alt: { es: "Bandeja de revisión ordenada por prioridad", en: "Review queue sorted by priority" } },
+    ],
     case: {
       problem: {
         es: "Reunir las facturas de cada cliente de un despacho y revisarlas sin perder de vista por qué el sistema propone cada categoría.",
