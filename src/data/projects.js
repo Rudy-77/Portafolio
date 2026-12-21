@@ -30,11 +30,11 @@ export const projects = [
         es: "Front-end y experiencia móvil: 64 commits propios, casi todos en componentes, sobre todo el panel del mapa y la experiencia en celular.",
         en: "Front end and mobile experience: 64 commits of my own, almost all in components, mainly the map panel and the phone experience.",
       },
-      // TODO(paulo): confirma cuántas de las 23 rutas aparecen hoy en la app desplegada.
-      // El repo (RUTAS_VERIFICADAS.md) revisa 23 rutas y marca 13 como verificadas.
+      // La app desplegada lista 13 rutas (comprobado el 21 de diciembre de 2026).
+      // El repo (RUTAS_VERIFICADAS.md) revisa 23 rutas y marca esas 13 como verificadas.
       result: {
-        es: "🏆 1er lugar. La app quedó desplegada con rutas de Morelia (23 rutas revisadas en el proyecto), selector «¿A dónde vas?» y reportes de incidentes.",
-        en: "🏆 1st place. The app was deployed with Morelia routes (23 routes reviewed in the project), a “Where are you going?” selector and incident reports.",
+        es: "🏆 1er lugar. La app quedó desplegada con 13 rutas de Morelia, selector «¿A dónde vas?» y reportes de incidentes.",
+        en: "🏆 1st place. The app was deployed with 13 Morelia routes, a “Where are you going?” selector and incident reports.",
       },
       note: {
         es: "El esquema de la base de datos, las políticas RLS, los triggers y el tiempo real fueron principalmente de César. Las unidades están simuladas (no hay GPS) y las rutas vienen de OpenStreetMap, no son datos oficiales.",
@@ -71,7 +71,7 @@ export const projects = [
         es: "Full-stack con Spring Boot, Next.js y PostgreSQL: 14 commits propios en controladores, servicios, DTO, seguridad (JWT, 2FA y correo) y frontend.",
         en: "Full stack with Spring Boot, Next.js and PostgreSQL: 14 commits of my own in controllers, services, DTOs, security (JWT, 2FA and email) and the front end.",
       },
-      // TODO(paulo): agrega un resultado concreto (usuarios, demo, entrega). El repo indica «producción en pausa».
+      // El repo indica «producción en pausa».
       result: {
         es: "El proyecto cubre el flujo de convocatoria, evaluación y reconocimiento en PDF con QR. Según el repositorio, la producción está en pausa.",
         en: "The project covers the call, evaluation and PDF-with-QR certificate flow. According to the repository, production is currently paused.",
@@ -103,15 +103,15 @@ export const projects = [
         es: "Dar seguimiento a pacientes crónicos en unidades de primer nivel de atención, priorizando a quien necesita revisión médica con reglas que se puedan explicar.",
         en: "Follow up chronic patients in primary-care units, prioritizing who needs medical review with rules that can be explained.",
       },
-      // TODO(paulo): describe con precisión el servicio de ML (el README del repo habla de reglas explicables, no de predicción clínica).
+      // TODO(paulo): confirma qué hiciste en el servicio de ML (el README del repo habla de reglas explicables, no de predicción clínica).
       contribution: {
         es: "Full-stack: lógica de dominio, pruebas y servicio de ML. 24 commits propios; 15 son de pruebas y 7 de domain-core.",
         en: "Full stack: domain logic, tests and the ML service. 24 commits of my own; 15 are tests and 7 are domain-core.",
       },
       // TODO(paulo): agrega un resultado verificable (demo, evaluación, resultado del Innovation Fest).
       result: {
-        es: "Proyecto desarrollado en el Innovation Fest 2026. Resultado concreto por confirmar.",
-        en: "Project built at Innovation Fest 2026. Concrete outcome to be confirmed.",
+        es: "Proyecto desarrollado en el Innovation Fest 2026, con seguimiento por mensajería y un tablero clínico con reglas explicables.",
+        en: "Project built at Innovation Fest 2026, with follow-up by messaging and a clinical dashboard with explainable rules.",
       },
       note: {
         es: "Las migraciones, la API y los webhooks fueron sobre todo de César.",
@@ -132,8 +132,9 @@ export const projects = [
       en: "Web platform to manage pet adoptions: catalog, requests, appointments, post-adoption follow-up and an admin panel.",
     },
     stack: ["Next.js", "Supabase"],
-    // El enlace sale del campo «homepage» del repositorio en GitHub.
-    demo: "https://caamorelia.vercel.app",
+    // https://caamorelia.vercel.app respondió «Deployment paused» el 21 de diciembre de 2026.
+    // Vuelve a poner el enlace aquí cuando el sitio esté activo.
+    demo: null,
     code: "https://github.com/TonyMed12/Adopciones-CAAM",
     image: null,
     case: {
@@ -145,10 +146,9 @@ export const projects = [
         es: "Front-end (componentes, páginas y dashboards) y el módulo de cifrado AES-256-GCM. 18 commits propios.",
         en: "Front end (components, pages and dashboards) and the AES-256-GCM encryption module. 18 commits of my own.",
       },
-      // TODO(paulo): confirma qué datos protege el módulo de cifrado y el estado de uso real del sitio.
       result: {
-        es: "Sitio desplegado con catálogo, solicitudes, citas, seguimiento y panel administrativo.",
-        en: "Deployed site with catalog, requests, appointments, follow-up and admin panel.",
+        es: "La plataforma cubre catálogo, solicitudes, citas, seguimiento y panel administrativo. El sitio está en pausa.",
+        en: "The platform covers catalog, requests, appointments, follow-up and an admin panel. The site is currently paused.",
       },
       note: {
         es: "La API y la base de datos fueron sobre todo de José Antonio.",
@@ -186,6 +186,7 @@ export const projects = [
         es: "Proyecto 2: exactitud de prueba de 0.9782 en el modelo de caras y de 0.4903 en el de catástrofes.",
         en: "Project 2: test accuracy of 0.9782 on the faces model and 0.4903 on the disasters model.",
       },
+      noteTitle: { es: "Nota", en: "Note" },
       note: {
         es: "El 0.4903 es un resultado modesto y lo reporto tal cual; el repositorio documenta los experimentos. Repositorio personal de la materia.",
         en: "0.4903 is a modest result and I report it as it is; the repository documents the experiments. Personal course repository.",

@@ -41,7 +41,9 @@ export default function CaseStudy({ project }) {
             </div>
           ))}
           <div className="rounded-xl border border-amber-400 bg-amber-100 p-3 text-amber-950 dark:border-amber-400/40 dark:bg-amber-400/10 dark:text-amber-100">
-            <h4 className="font-semibold">{tr("Nota: lo que hicieron mis compañeros", "Note: what my teammates did")}</h4>
+            <h4 className="font-semibold">
+              {c.noteTitle ? tr(c.noteTitle) : tr("Nota: lo que hicieron mis compañeros", "Note: what my teammates did")}
+            </h4>
             <p className="mt-1">{tr(c.note)}</p>
           </div>
         </div>

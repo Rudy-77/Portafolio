@@ -4,7 +4,6 @@ import Section from "./ui/Section";
 import Reveal from "./ui/Reveal";
 
 // Orden pedido: ProjeXus (2025); CAAM, Kuni y Hackapony (2026).
-// TODO(paulo): agrega mes o periodo de cada proyecto si lo quieres mostrar.
 const ORDER = ["projexus", "caam", "kuni", "rutasegura"];
 
 export default function Timeline() {
