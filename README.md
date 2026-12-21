@@ -5,7 +5,13 @@ Portafolio personal desarrollado con **React**, **Vite** y **Tailwind CSS**.
 🔗 **Demo:** https://portafolio-six-neon-39.vercel.app/
 
 ## Secciones
-Inicio, proyectos, tecnologías y contacto.
+- **Inicio:** presentación, disponibilidad para residencia profesional y enlaces de contacto.
+- **Proyectos:** tarjetas con mi rol, tecnologías y enlaces, cada una con un caso de estudio desplegable.
+- **Trayectoria:** proyectos de equipo ordenados por año.
+- **Crecimiento:** lo que ya uso, lo que estoy aprendiendo y lo que quiero aprender en la residencia.
+- **Habilidades:** tecnologías con las que trabajo.
+- **Formación:** carrera, institución y periodo de residencia.
+- **Contacto:** correo, GitHub y LinkedIn.
 
 ## Tecnologías
 React 19, Vite 7, Tailwind CSS 3 y ESLint. Desplegado en Vercel.
