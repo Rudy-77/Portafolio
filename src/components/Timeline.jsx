@@ -4,6 +4,7 @@ import Section from "./ui/Section";
 import Reveal from "./ui/Reveal";
 
 // Orden pedido: ProjeXus (2025); CAAM, Kuni y Hackapony (2026).
+// El período de cada proyecto va del primer al último commit propio.
 const ORDER = ["projexus", "caam", "kuni", "rutasegura"];
 
 export default function Timeline() {
@@ -33,7 +34,7 @@ export default function Timeline() {
                     <a href={`#${p.id}-title`} className="font-medium text-sky-800 hover:underline dark:text-sky-300">
                       {p.title}
                     </a>
-                    <span className="text-slate-600 dark:text-slate-400"> — {tr(p.role)}</span>
+                    <span className="text-slate-600 dark:text-slate-400"> · {tr(p.period)} — {tr(p.role)}</span>
                   </li>
                 ))}
             </ul>

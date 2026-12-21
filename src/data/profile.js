@@ -14,10 +14,9 @@ export const contacts = [
 
 // TODO(paulo): confirma o ajusta estas tres listas.
 export const growth = {
-  using: ["React", "Next.js", "Tailwind CSS", "Spring Boot", "PostgreSQL", "Supabase", "Git"],
+  using: ["React", "Next.js", "TypeScript", "Tailwind CSS", "Java", "Spring Boot", "PostgreSQL", "Supabase", "Vitest", "Python", "Git"],
   learning: [
-    { es: "IA/ML: Keras, scikit-learn y ajuste fino con LoRA", en: "AI/ML: Keras, scikit-learn and LoRA fine-tuning" },
-    { es: "Pruebas automatizadas con Vitest", en: "Automated testing with Vitest" },
+    { es: "IA/ML con Keras, scikit-learn y ajuste fino con LoRA", en: "AI/ML with Keras, scikit-learn and LoRA fine-tuning" },
   ],
   residency: [
     { es: "Pruebas", en: "Testing" },
