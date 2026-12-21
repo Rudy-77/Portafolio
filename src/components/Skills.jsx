@@ -1,5 +1,7 @@
+import { useState } from "react";
 import { useLang } from "../context/LanguageContext";
 import { languages } from "../data/profile";
+import { skillAreas, skillProjects } from "../data/skills";
 import {
   HtmlIcon, JsIcon, TypeScriptIcon, ReactIcon, NextIcon, TailwindIcon,
   JavaIcon, SpringIcon, SpringSecurityIcon, JwtIcon,
@@ -7,95 +9,83 @@ import {
 } from "./tech/techicons";
 import Section from "./ui/Section";
 
-// Fuentes: repositorios de los proyectos y CV.
-const GROUPS = [
-  {
-    id: "frontend",
-    title: { es: "Front-end", en: "Front end" },
-    items: [
-      { name: "React", Icon: ReactIcon },
-      { name: "Next.js", Icon: NextIcon },
-      { name: "TypeScript", Icon: TypeScriptIcon },
-      { name: "JavaScript", Icon: JsIcon },
-      { name: "Tailwind CSS", Icon: TailwindIcon },
-      { name: { es: "HTML y CSS", en: "HTML and CSS" }, Icon: HtmlIcon },
-    ],
-  },
-  {
-    id: "backend",
-    title: { es: "Back-end", en: "Back end" },
-    items: [
-      { name: "Java", Icon: JavaIcon },
-      { name: "Spring Boot", Icon: SpringIcon },
-      { name: "Spring Security", Icon: SpringSecurityIcon },
-      { name: "JWT", Icon: JwtIcon },
-      { name: "Python" },
-      { name: "FastAPI" },
-      { name: { es: "APIs REST", en: "REST APIs" } },
-      { name: { es: "C y C++", en: "C and C++" } },
-    ],
-  },
-  {
-    id: "data",
-    title: { es: "Datos e IA", en: "Data and AI" },
-    items: [
-      { name: "PostgreSQL", Icon: PostgresIcon },
-      { name: "Supabase", Icon: SupabaseIcon },
-      { name: "MySQL" },
-      { name: "SQL Server" },
-      { name: "SQLite" },
-      { name: "scikit-learn" },
-      { name: "Keras" },
-      { name: { es: "Inteligencia de negocios", en: "Business intelligence" } },
-    ],
-  },
-  {
-    id: "tools",
-    title: { es: "Herramientas y método", en: "Tools and method" },
-    items: [
-      { name: { es: "Git y GitHub", en: "Git and GitHub" }, Icon: GitIcon },
-      { name: "Linux", Icon: LinuxIcon },
-      { name: "Vitest", Icon: VitestIcon },
-      { name: "Scrum" },
-      { name: "Jira" },
-      { name: "UML" },
-    ],
-  },
-];
+const ICONS = {
+  html: HtmlIcon, js: JsIcon, ts: TypeScriptIcon, react: ReactIcon, next: NextIcon, tailwind: TailwindIcon,
+  java: JavaIcon, spring: SpringIcon, security: SpringSecurityIcon, jwt: JwtIcon,
+  postgres: PostgresIcon, supabase: SupabaseIcon, vitest: VitestIcon, git: GitIcon, linux: LinuxIcon,
+};
+
+const chip = "rounded-full px-4 py-2 text-sm font-medium transition-colors ";
+const chipOn = "bg-ink-900 text-white dark:bg-cantera-300 dark:text-ink-950";
+const chipOff = "bg-ink-200 text-ink-800 hover:bg-ink-300 dark:bg-ink-800 dark:text-ink-100 dark:hover:bg-ink-700";
 
 export default function Skills() {
   const { tr } = useLang();
+  const [project, setProject] = useState(null);
+  const options = [{ id: null, name: { es: "Todo", en: "All" } }, ...skillProjects];
+  const used = (skill) => !project || skill.in.includes(project);
+  const count = skillAreas.flatMap((a) => a.items).filter(used).length;
+
   return (
-    <Section id="habilidades" title={tr("Habilidades", "Skills")}>
-      <div className="space-y-8">
-        {GROUPS.map((g) => (
-          <div key={g.id} className="grid gap-3 md:grid-cols-[11rem,1fr] md:gap-8">
-            <h3 className="pt-2 text-lg font-semibold">{tr(g.title)}</h3>
-            {/* Sillares: cada habilidad es un bloque del mismo muro */}
-            <ul className="flex flex-wrap gap-1" aria-label={tr(g.title)}>
-              {g.items.map(({ name, Icon }) => (
-                <li
-                  key={tr(name)}
-                  className="flex h-12 grow items-center justify-center gap-2 bg-ink-200 px-4 text-ink-900 dark:bg-ink-800 dark:text-ink-50"
-                >
-                  {Icon && <Icon className="h-5 w-5" />}
-                  {tr(name)}
-                </li>
-              ))}
+    <Section
+      id="habilidades"
+      title={tr("Habilidades", "Skills")}
+      intro={tr("Elige un proyecto para ver con qué está hecho.", "Pick a project to see what it's built with.")}
+    >
+      <div role="group" aria-label={tr("Filtrar por proyecto", "Filter by project")} className="flex flex-wrap gap-2">
+        {options.map((o) => (
+          <button
+            key={o.id ?? "todo"}
+            type="button"
+            aria-pressed={project === o.id}
+            onClick={() => setProject(o.id)}
+            className={chip + (project === o.id ? chipOn : chipOff)}
+          >
+            {tr(o.name)}
+          </button>
+        ))}
+      </div>
+      <p aria-live="polite" className="sr-only">
+        {tr(`${count} tecnologías`, `${count} technologies`)}
+      </p>
+
+      <div className="mt-12 grid grid-cols-2 gap-x-6 gap-y-12 lg:grid-cols-4">
+        {skillAreas.map((a) => (
+          <div key={a.id}>
+            <h3 className="text-cantera-800 dark:text-cantera-300">{tr(a.title)}</h3>
+            <ul className="mt-4 space-y-3">
+              {a.items.map((s) => {
+                const Icon = ICONS[s.icon];
+                const on = used(s);
+                return (
+                  <li
+                    key={tr(s.name)}
+                    className={
+                      "flex items-center gap-2.5 text-lg font-semibold leading-tight transition-[opacity,transform] duration-300 sm:text-xl " +
+                      (on ? (project ? "translate-x-1" : "") : "opacity-25")
+                    }
+                  >
+                    {Icon && <Icon className="h-6 w-6 shrink-0" />}
+                    <span>{tr(s.name)}</span>
+                    {!on && <span className="sr-only">{tr("(no en este proyecto)", "(not in this project)")}</span>}
+                  </li>
+                );
+              })}
             </ul>
           </div>
         ))}
-        <div className="grid gap-3 md:grid-cols-[11rem,1fr] md:gap-8">
-          <h3 className="text-lg font-semibold">{tr("Idiomas", "Languages")}</h3>
-          <dl className="grid gap-6 sm:grid-cols-2">
-            {languages.map((l) => (
-              <div key={l.id}>
-                <dt className="text-lg font-semibold">{tr(l.name)}</dt>
-                <dd className="text-ink-700 dark:text-ink-300">{tr(l.level)}</dd>
-              </div>
-            ))}
-          </dl>
-        </div>
+      </div>
+
+      <div className="mt-16">
+        <h3 className="display text-2xl">{tr("Idiomas", "Languages")}</h3>
+        <dl className="mt-4 grid gap-6 sm:grid-cols-2">
+          {languages.map((l) => (
+            <div key={l.id}>
+              <dt className="text-xl font-semibold">{tr(l.name)}</dt>
+              <dd className="text-ink-700 dark:text-ink-300">{tr(l.level)}</dd>
+            </div>
+          ))}
+        </dl>
       </div>
     </Section>
   );
