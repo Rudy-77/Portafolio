@@ -12,6 +12,33 @@ export const contacts = [
   },
 ];
 
+// Datos que se muestran en los arcos de la portada (proporcionados por Paulo y su CV).
+export const highlights = [
+  {
+    id: "promedio",
+    value: { es: "89", en: "89" },
+    label: { es: "de promedio general, sobre 100", en: "grade average, out of 100" },
+  },
+  {
+    id: "premios",
+    value: { es: "2", en: "2" },
+    label: {
+      es: "primeros lugares: HackaPony 2026 y Feria de Proyectos ISC 2025",
+      en: "first places: HackaPony 2026 and the 2025 ISC Project Fair",
+    },
+  },
+  {
+    id: "oracle",
+    value: { es: "Oracle", en: "Oracle" },
+    label: { es: "certificado en AI Foundations", en: "certified in AI Foundations" },
+  },
+  {
+    id: "ingles",
+    value: { es: "B2", en: "B2" },
+    label: { es: "de inglés", en: "level English" },
+  },
+];
+
 // TODO(paulo): confirma o ajusta estas tres listas.
 export const growth = {
   using: ["React", "Next.js", "TypeScript", "Tailwind CSS", "Java", "Spring Boot", "PostgreSQL", "Supabase", "Vitest", "Python", "Git"],

@@ -1,4 +1,5 @@
 // Autor: Paulo César Pérez Martínez
+import { LazyMotion, MotionConfig, domAnimation } from "motion/react";
 import { LanguageProvider, useLang } from "./context/LanguageContext";
 import { ThemeProvider } from "./context/ThemeContext";
 import Header from "./components/Header";
@@ -28,19 +29,25 @@ export default function App() {
   return (
     <ThemeProvider>
       <LanguageProvider>
+        <LazyMotion features={domAnimation} strict>
+        <MotionConfig reducedMotion="user">
         <div className="min-h-dvh">
           <Header />
-          <main className="mx-auto max-w-5xl px-4 sm:px-5">
+          <main>
             <Hero />
-            <Projects />
-            <Timeline />
-            <Growth />
-            <Skills />
-            <Education />
-            <Contact />
+            <div className="mx-auto max-w-5xl px-4 sm:px-5">
+              <Projects />
+              <Timeline />
+              <Growth />
+              <Skills />
+              <Education />
+              <Contact />
+            </div>
           </main>
           <Footer />
         </div>
+        </MotionConfig>
+        </LazyMotion>
       </LanguageProvider>
     </ThemeProvider>
   );

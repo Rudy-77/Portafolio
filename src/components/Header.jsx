@@ -7,6 +7,21 @@ const toggleCls =
   "h-9 min-w-9 px-2.5 rounded-lg border border-ink-300 text-sm font-medium text-ink-800 " +
   "hover:bg-ink-100 dark:border-ink-700 dark:text-ink-100 dark:hover:bg-ink-800";
 
+function ThemeIcon({ dark }) {
+  return (
+    <svg viewBox="0 0 24 24" aria-hidden="true" className="h-[18px] w-[18px]" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+      {dark ? (
+        <>
+          <circle cx="12" cy="12" r="4" />
+          <path d="M12 3v1.5M12 19.5V21M3 12h1.5M19.5 12H21M5.6 5.6l1.1 1.1M17.3 17.3l1.1 1.1M5.6 18.4l1.1-1.1M17.3 6.7l1.1-1.1" />
+        </>
+      ) : (
+        <path d="M20 14.5A8.5 8.5 0 0 1 9.5 4 8.5 8.5 0 1 0 20 14.5z" />
+      )}
+    </svg>
+  );
+}
+
 export default function Header() {
   const { tr, lang, toggleLang } = useLang();
   const { theme, toggleTheme } = useTheme();
@@ -20,7 +35,7 @@ export default function Header() {
           <span className="hidden sm:inline">Paulo César Pérez Martínez</span>
         </a>
 
-        <div className="flex items-center gap-2 md:order-3">
+        <div className="flex items-center gap-2 lg:order-3">
           <button
             type="button"
             onClick={toggleLang}
@@ -39,15 +54,15 @@ export default function Header() {
                 : tr("Cambiar a tema oscuro", "Switch to dark theme")
             }
           >
-            <span aria-hidden="true">{theme === "dark" ? "☀️" : "🌙"}</span>
+            <ThemeIcon dark={theme === "dark"} />
           </button>
         </div>
 
         <nav
           aria-label={tr("Secciones", "Sections")}
-          className="order-last md:order-2 w-full md:w-auto -mx-4 sm:-mx-5 md:mx-0 px-4 sm:px-5 md:px-0 overflow-x-auto"
+          className="order-last lg:order-2 w-full lg:w-auto -mx-4 sm:-mx-5 lg:mx-0 px-4 sm:px-5 lg:px-0 overflow-x-auto"
         >
-          <ul className="flex items-center gap-1 pb-2 md:pb-0 text-sm whitespace-nowrap">
+          <ul className="flex items-center gap-1 pb-2 lg:pb-0 text-sm whitespace-nowrap">
             {SECTIONS.map((s) => {
               const isActive = active === s.id;
               return (
