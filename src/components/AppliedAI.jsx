@@ -1,3 +1,4 @@
+import Gallery from "./Gallery";
 import { Stack } from "./ProjectParts";
 import Section from "./ui/Section";
 import { useLang } from "../context/LanguageContext";
@@ -32,9 +33,10 @@ export default function AppliedAI() {
         </dl>
       </article>
 
-      <ul className="mt-12 grid gap-10 md:grid-cols-3">
+      <ul className="mt-14 grid gap-x-10 gap-y-14 md:grid-cols-2">
         {items.map((it) => (
-          <li key={it.id}>
+          <li key={it.id} className={it.shots ? "md:col-start-2 md:row-span-2 md:row-start-1" : ""}>
+            {it.shots && <div className="mb-5"><Gallery shots={it.shots} name={tr(it.title)} /></div>}
             <h3 className="text-xl font-semibold">{tr(it.title)}</h3>
             <p className="mt-2 text-ink-700 dark:text-ink-300">{tr(it.text)}</p>
             {it.link && (

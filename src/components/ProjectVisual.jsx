@@ -1,4 +1,5 @@
 import * as M from "motion/react-m";
+import Gallery from "./Gallery";
 import { useLang } from "../context/LanguageContext";
 import { TONES } from "../lib/masonry";
 
@@ -6,6 +7,8 @@ import { TONES } from "../lib/masonry";
 // los pasos de su flujo como hiladas de piedra que se apilan al llegar a la pantalla.
 export default function ProjectVisual({ project }) {
   const { tr } = useLang();
+
+  if (project.shots) return <Gallery demo shots={project.shots} name={tr(project.title)} />;
 
   if (project.image) {
     return (

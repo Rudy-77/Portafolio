@@ -1,5 +1,6 @@
 import CaseStudy from "./CaseStudy";
 import { ProjectLinks, Stack } from "./ProjectParts";
+import Gallery from "./Gallery";
 import ProjectVisual from "./ProjectVisual";
 import Award from "./ui/Award";
 import Section from "./ui/Section";
@@ -39,22 +40,19 @@ function Featured({ project: p, flip }) {
 function Other({ project: p }) {
   const { tr } = useLang();
   return (
-    <li id={p.id} className="grid gap-4 border-t border-ink-300 py-8 dark:border-ink-800 md:grid-cols-[1fr,2fr] md:gap-10">
-      <div>
-        <h4 id={`${p.id}-title`} className="text-xl font-semibold leading-snug">{tr(p.title)}</h4>
-        <p className="mt-1 text-sm text-ink-600 dark:text-ink-400">{tr(p.context)}, {tr(p.period)}</p>
-        {p.award && <div className="mt-2"><Award>{tr(p.award)}</Award></div>}
-      </div>
-      <div>
-        <p className="max-w-prose">{tr(p.summary)}</p>
-        <p className="mb-4 mt-3">
-          <span className="font-semibold">{tr("Mi parte:", "My part:")}</span> {tr(p.role)}
-          {p.commits != null && tr(`, con ${p.commits} commits propios`, `, with ${p.commits} commits of my own`)}.
-        </p>
-        <Stack items={p.stack} />
-        <ProjectLinks project={p} />
-        <CaseStudy project={p} />
-      </div>
+    <li id={p.id} className={p.shots ? "" : "md:col-span-2"}>
+      {p.shots && <Gallery demo shots={p.shots} name={tr(p.title)} />}
+      <h4 id={`${p.id}-title`} className="mt-5 text-2xl font-semibold leading-snug">{tr(p.title)}</h4>
+      <p className="mt-1 text-sm text-ink-600 dark:text-ink-400">{tr(p.context)}, {tr(p.period)}</p>
+      {p.award && <div className="mt-2"><Award>{tr(p.award)}</Award></div>}
+      <p className="mt-3 max-w-prose">{tr(p.summary)}</p>
+      <p className="mb-4 mt-3">
+        <span className="font-semibold">{tr("Mi parte:", "My part:")}</span> {tr(p.role)}
+        {p.commits != null && tr(`, con ${p.commits} commits propios`, `, with ${p.commits} commits of my own`)}.
+      </p>
+      <Stack items={p.stack} />
+      <ProjectLinks project={p} />
+      <CaseStudy project={p} />
     </li>
   );
 }
@@ -76,7 +74,7 @@ export default function Projects() {
         ))}
       </ul>
       <h3 className="display mb-6 mt-24 text-2xl md:text-3xl">{tr("Otros proyectos", "Other projects")}</h3>
-      <ul className="border-b border-ink-300 dark:border-ink-800">
+      <ul className="grid gap-x-10 gap-y-16 md:grid-cols-2">
         {others.map((p) => (
           <Other key={p.id} project={p} />
         ))}

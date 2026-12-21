@@ -4,6 +4,14 @@
 // Lo que no está verificado queda como TODO(paulo) con un texto neutro.
 
 import rutaSeguraMap from "../assets/rutasegura-mapa.webp";
+import pxStats from "../assets/capturas/projexus-estadisticas.webp";
+import pxProjects from "../assets/capturas/projexus-proyectos.webp";
+import pxCalls from "../assets/capturas/projexus-convocatorias.webp";
+import caamCatalog from "../assets/capturas/caam-catalogo.webp";
+import caamHome from "../assets/capturas/caam-inicio.webp";
+
+// `shots` son capturas propias de cada proyecto corriendo en local con datos ficticios.
+
 
 export const projects = [
   {
@@ -66,11 +74,11 @@ export const projects = [
     stack: ["Spring Boot", "Next.js", "PostgreSQL"],
     demo: null,
     code: "https://github.com/TonyMed12/ProjeXus",
-    image: "/Projexus.jpg",
-    imageAlt: {
-      es: "Pantalla de inicio de sesión de ProjeXus con el logotipo y el formulario de correo y contraseña.",
-      en: "ProjeXus sign-in screen with the logo and the email and password form.",
-    },
+    shots: [
+      { src: pxStats, alt: { es: "Estadísticas generales del administrador", en: "Administrator statistics" } },
+      { src: pxProjects, alt: { es: "Lista de proyectos registrados", en: "List of registered projects" } },
+      { src: pxCalls, alt: { es: "Convocatorias abiertas para participantes", en: "Open calls for participants" } },
+    ],
     case: {
       problem: {
         es: "Gestionar convocatorias de proyectos de punta a punta: inscribir equipos e instituciones, evaluarlos con rúbricas y emitir reconocimientos verificables.",
@@ -202,7 +210,10 @@ export const projects = [
     // https://caamorelia.vercel.app (campo «homepage» del repo) respondió 503, despliegue en pausa, el 21 dic 2026.
     demo: null,
     code: "https://github.com/TonyMed12/Adopciones-CAAM",
-    image: null,
+    shots: [
+      { src: caamCatalog, alt: { es: "Catálogo de mascotas disponibles", en: "Catalog of available pets" } },
+      { src: caamHome, alt: { es: "Página de inicio del Centro de Atención Animal", en: "Animal care center home page" } },
+    ],
     case: {
       problem: {
         es: "Ordenar el proceso de adopción del CAAM: del catálogo y la solicitud a la cita y el seguimiento.",

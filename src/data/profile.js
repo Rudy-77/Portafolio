@@ -1,3 +1,6 @@
+import iaGame from "../assets/capturas/ia-juego.webp";
+import iaLora from "../assets/capturas/ia-lora.webp";
+
 // Contenido del perfil: contacto, trayectoria, crecimiento y formación.
 
 export const contacts = [
@@ -98,6 +101,10 @@ export const applied = {
     },
     {
       id: "materia",
+      shots: [
+        { src: iaGame, alt: { es: "Juego en pygame: la red neuronal mueve al personaje para esquivar las pelotas", en: "Pygame game: the neural network moves the character to dodge the balls" } },
+        { src: iaLora, alt: { es: "Misma instrucción en Stable Diffusion: a la izquierda el modelo base y a la derecha con el ajuste LoRA", en: "Same prompt in Stable Diffusion: base model on the left and LoRA fine-tuning on the right" } },
+      ],
       title: { es: "Tres proyectos de la materia", en: "Three course projects" },
       text: {
         es: "Un juego en pygame que aprende a esquivar, dos CNN en Keras (0.9782 de exactitud en caras y 0.4903 en catástrofes) y un ajuste fino de Stable Diffusion con LoRA.",
