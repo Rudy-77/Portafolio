@@ -36,7 +36,7 @@ function Button({
       href={href}
       className={cn(
         "inline-flex items-center justify-center gap-2 rounded-xl font-medium",
-        "transition-colors duration-200 motion-safe:transition-transform motion-safe:hover:-tranink-y-0.5",
+        "transition-colors duration-200 motion-safe:transition-transform motion-safe:hover:-translate-y-0.5",
         "disabled:opacity-50 disabled:pointer-events-none",
         sizes[size],
         variants[variant],
