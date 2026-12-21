@@ -1,0 +1,195 @@
+// Datos de los proyectos. Cada texto visible es { es, en }.
+// Los commits son commits propios, sin merges (dato proporcionado por Paulo).
+// Lo que no está verificado queda como TODO(paulo) con un texto neutro.
+
+export const projects = [
+  {
+    id: "rutasegura",
+    year: 2026,
+    title: "RutaSegura ITM",
+    context: { es: "HackaPony 2026", en: "HackaPony 2026" },
+    award: { es: "1er lugar", en: "1st place" },
+    team: { es: "Equipo de 4 · hackathon de 8 horas", en: "Team of 4 · 8-hour hackathon" },
+    role: { es: "Front-end y UX móvil", en: "Front end and mobile UX" },
+    commits: 64,
+    summary: {
+      es: "Aplicación web de movilidad urbana para Morelia: mapa con rutas de transporte, selector «¿A dónde vas?» y reportes de incidentes.",
+      en: "Urban mobility web app for Morelia: a map with transit routes, a “Where are you going?” selector and incident reports.",
+    },
+    stack: ["Next.js", "Supabase", "MapLibre / Mapbox", "Turf"],
+    demo: "https://movilidadurbanaitm.vercel.app/morelia",
+    code: "https://github.com/EnrMar17/Hackapony",
+    image: null,
+    case: {
+      // TODO(paulo): confirma el planteamiento exacto del reto de HackaPony 2026.
+      problem: {
+        es: "Construir en 8 horas, con un equipo de 4, una herramienta de movilidad urbana para Morelia.",
+        en: "Build, in 8 hours and with a team of 4, an urban mobility tool for Morelia.",
+      },
+      contribution: {
+        es: "Front-end y experiencia móvil: 64 commits propios, casi todos en componentes, sobre todo el panel del mapa y la experiencia en celular.",
+        en: "Front end and mobile experience: 64 commits of my own, almost all in components, mainly the map panel and the phone experience.",
+      },
+      // TODO(paulo): confirma cuántas de las 23 rutas aparecen hoy en la app desplegada.
+      // El repo (RUTAS_VERIFICADAS.md) revisa 23 rutas y marca 13 como verificadas.
+      result: {
+        es: "🏆 1er lugar. La app quedó desplegada con rutas de Morelia (23 rutas revisadas en el proyecto), selector «¿A dónde vas?» y reportes de incidentes.",
+        en: "🏆 1st place. The app was deployed with Morelia routes (23 routes reviewed in the project), a “Where are you going?” selector and incident reports.",
+      },
+      note: {
+        es: "El esquema de la base de datos, las políticas RLS, los triggers y el tiempo real fueron principalmente de César. Las unidades están simuladas (no hay GPS) y las rutas vienen de OpenStreetMap, no son datos oficiales.",
+        en: "The database schema, RLS policies, triggers and realtime were mostly César's work. Vehicles are simulated (no GPS) and routes come from OpenStreetMap, not official data.",
+      },
+    },
+  },
+  {
+    id: "projexus",
+    year: 2025,
+    title: "ProjeXus",
+    context: { es: "Proyecto de equipo", en: "Team project" },
+    team: null,
+    role: { es: "Full-stack", en: "Full stack" },
+    commits: 14,
+    summary: {
+      es: "Plataforma para gestionar convocatorias de proyectos: registro de equipos e instituciones, evaluación por jueces con rúbricas y reconocimientos en PDF con QR verificable.",
+      en: "Platform to manage project calls: team and institution registration, judge evaluation with rubrics, and PDF certificates with a verifiable QR code.",
+    },
+    stack: ["Spring Boot", "Next.js", "PostgreSQL"],
+    demo: null,
+    code: "https://github.com/TonyMed12/ProjeXus",
+    image: "/Projexus.jpg",
+    imageAlt: {
+      es: "Pantalla de inicio de sesión de ProjeXus con el logotipo y el formulario de correo y contraseña.",
+      en: "ProjeXus sign-in screen with the logo and the email and password form.",
+    },
+    case: {
+      problem: {
+        es: "Gestionar convocatorias de proyectos de punta a punta: inscribir equipos e instituciones, evaluarlos con rúbricas y emitir reconocimientos verificables.",
+        en: "Manage project calls end to end: enroll teams and institutions, evaluate them with rubrics and issue verifiable certificates.",
+      },
+      contribution: {
+        es: "Full-stack con Spring Boot, Next.js y PostgreSQL: 14 commits propios en controladores, servicios, DTO, seguridad (JWT, 2FA y correo) y frontend.",
+        en: "Full stack with Spring Boot, Next.js and PostgreSQL: 14 commits of my own in controllers, services, DTOs, security (JWT, 2FA and email) and the front end.",
+      },
+      // TODO(paulo): agrega un resultado concreto (usuarios, demo, entrega). El repo indica «producción en pausa».
+      result: {
+        es: "El proyecto cubre el flujo de convocatoria, evaluación y reconocimiento en PDF con QR. Según el repositorio, la producción está en pausa.",
+        en: "The project covers the call, evaluation and PDF-with-QR certificate flow. According to the repository, production is currently paused.",
+      },
+      note: {
+        es: "El backend lo lideró César; yo trabajé sobre esa base.",
+        en: "César led the backend; I worked on top of that base.",
+      },
+    },
+  },
+  {
+    id: "kuni",
+    year: 2026,
+    title: "Kuni",
+    context: { es: "Innovation Fest 2026", en: "Innovation Fest 2026" },
+    team: null,
+    role: { es: "Full-stack: dominio, pruebas y ML", en: "Full stack: domain, tests and ML" },
+    commits: 24,
+    summary: {
+      es: "Plataforma de monitoreo remoto de pacientes con diabetes o hipertensión: seguimiento de medicación, mediciones y citas por mensajería, y un tablero clínico con reglas explicables.",
+      en: "Remote monitoring platform for patients with diabetes or hypertension: medication, measurement and appointment follow-up by messaging, plus a clinical dashboard with explainable rules.",
+    },
+    stack: ["Next.js", "TypeScript", "Supabase"],
+    demo: null,
+    code: "https://github.com/EnrMar17/Kuni",
+    image: null,
+    case: {
+      problem: {
+        es: "Dar seguimiento a pacientes crónicos en unidades de primer nivel de atención, priorizando a quien necesita revisión médica con reglas que se puedan explicar.",
+        en: "Follow up chronic patients in primary-care units, prioritizing who needs medical review with rules that can be explained.",
+      },
+      // TODO(paulo): describe con precisión el servicio de ML (el README del repo habla de reglas explicables, no de predicción clínica).
+      contribution: {
+        es: "Full-stack: lógica de dominio, pruebas y servicio de ML. 24 commits propios; 15 son de pruebas y 7 de domain-core.",
+        en: "Full stack: domain logic, tests and the ML service. 24 commits of my own; 15 are tests and 7 are domain-core.",
+      },
+      // TODO(paulo): agrega un resultado verificable (demo, evaluación, resultado del Innovation Fest).
+      result: {
+        es: "Proyecto desarrollado en el Innovation Fest 2026. Resultado concreto por confirmar.",
+        en: "Project built at Innovation Fest 2026. Concrete outcome to be confirmed.",
+      },
+      note: {
+        es: "Las migraciones, la API y los webhooks fueron sobre todo de César.",
+        en: "Migrations, the API and webhooks were mostly César's work.",
+      },
+    },
+  },
+  {
+    id: "caam",
+    year: 2026,
+    title: "Adopciones CAAM",
+    context: { es: "Centro de Atención Animal de Morelia", en: "Morelia Animal Care Center" },
+    team: null,
+    role: { es: "Front-end y cifrado AES-256-GCM", en: "Front end and AES-256-GCM encryption" },
+    commits: 18,
+    summary: {
+      es: "Plataforma web para gestionar adopciones de mascotas: catálogo, solicitudes, citas, seguimiento posterior y panel administrativo.",
+      en: "Web platform to manage pet adoptions: catalog, requests, appointments, post-adoption follow-up and an admin panel.",
+    },
+    stack: ["Next.js", "Supabase"],
+    // El enlace sale del campo «homepage» del repositorio en GitHub.
+    demo: "https://caamorelia.vercel.app",
+    code: "https://github.com/TonyMed12/Adopciones-CAAM",
+    image: null,
+    case: {
+      problem: {
+        es: "Ordenar el proceso de adopción del CAAM: del catálogo y la solicitud a la cita y el seguimiento.",
+        en: "Organize the CAAM adoption process: from catalog and request to appointment and follow-up.",
+      },
+      contribution: {
+        es: "Front-end (componentes, páginas y dashboards) y el módulo de cifrado AES-256-GCM. 18 commits propios.",
+        en: "Front end (components, pages and dashboards) and the AES-256-GCM encryption module. 18 commits of my own.",
+      },
+      // TODO(paulo): confirma qué datos protege el módulo de cifrado y el estado de uso real del sitio.
+      result: {
+        es: "Sitio desplegado con catálogo, solicitudes, citas, seguimiento y panel administrativo.",
+        en: "Deployed site with catalog, requests, appointments, follow-up and admin panel.",
+      },
+      note: {
+        es: "La API y la base de datos fueron sobre todo de José Antonio.",
+        en: "The API and the database were mostly José Antonio's work.",
+      },
+    },
+  },
+  {
+    id: "ia",
+    year: 2026,
+    title: "Inteligencia Artificial",
+    context: { es: "Coursework", en: "Coursework" },
+    team: null,
+    role: { es: "Proyectos de la materia", en: "Course projects" },
+    commits: null,
+    summary: {
+      es: "Tres proyectos de la materia en Python: un juego en pygame con árbol de decisión y red neuronal, dos CNN con Keras y un LoRA de Stable Diffusion.",
+      en: "Three course projects in Python: a pygame game with a decision tree and a neural network, two CNNs in Keras and a Stable Diffusion LoRA.",
+    },
+    stack: ["Python", "pygame", "scikit-learn", "Keras / TensorFlow", "Diffusers / PEFT"],
+    demo: null,
+    code: "https://github.com/Rudy-77/IA",
+    image: null,
+    case: {
+      problem: {
+        es: "Aplicar la materia de IA en tres proyectos: modelos que juegan, clasifican imágenes y adaptan un modelo generativo.",
+        en: "Apply the AI course in three projects: models that play, classify images and adapt a generative model.",
+      },
+      // TODO(paulo): confirma si los tres proyectos fueron individuales y qué parte hiciste en cada uno.
+      contribution: {
+        es: "Proyecto 1: árbol de decisión y red neuronal (scikit-learn) para esquivar en pygame. Proyecto 2: dos CNN con Keras, de caras y de catástrofes. Proyecto 3: ajuste fino de Stable Diffusion 1.5 con LoRA (Diffusers/PEFT).",
+        en: "Project 1: decision tree and neural network (scikit-learn) to dodge in pygame. Project 2: two CNNs in Keras, for faces and disasters. Project 3: Stable Diffusion 1.5 fine-tuning with LoRA (Diffusers/PEFT).",
+      },
+      result: {
+        es: "Proyecto 2: exactitud de prueba de 0.9782 en el modelo de caras y de 0.4903 en el de catástrofes.",
+        en: "Project 2: test accuracy of 0.9782 on the faces model and 0.4903 on the disasters model.",
+      },
+      note: {
+        es: "El 0.4903 es un resultado modesto y lo reporto tal cual; el repositorio documenta los experimentos. Repositorio personal de la materia.",
+        en: "0.4903 is a modest result and I report it as it is; the repository documents the experiments. Personal course repository.",
+      },
+    },
+  },
+];
