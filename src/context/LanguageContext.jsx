@@ -28,7 +28,7 @@ export function LanguageProvider({ children }) {
   const tr = useCallback(
     (es, en) => {
       if (es && typeof es === "object") return es[lang] ?? es.es;
-      return lang === "es" ? es : en;
+      return lang === "es" ? es : (en ?? es);
     },
     [lang]
   );

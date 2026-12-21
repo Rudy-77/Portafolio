@@ -1,10 +1,14 @@
 // Datos de los proyectos. Cada texto visible es { es, en }.
 // Los commits son commits propios, sin merges (dato proporcionado por Paulo).
+// `featured` marca los proyectos destacados; `flow` son los pasos que muestra su ilustración.
 // Lo que no está verificado queda como TODO(paulo) con un texto neutro.
+
+import rutaSeguraMap from "../assets/rutasegura-mapa.webp";
 
 export const projects = [
   {
     id: "rutasegura",
+    featured: true,
     year: 2026,
     title: "RutaSegura ITM",
     period: { es: "nov 2026", en: "Nov 2026" },
@@ -20,7 +24,11 @@ export const projects = [
     stack: ["Next.js", "Supabase", "MapLibre / Mapbox", "Turf"],
     demo: "https://movilidadurbanaitm.vercel.app/morelia",
     code: "https://github.com/EnrMar17/Hackapony",
-    image: null,
+    image: rutaSeguraMap,
+    imageAlt: {
+      es: "Mapa de Morelia en RutaSegura con dos rutas de transporte, sus unidades y los botones «¿A dónde vas?» y «Qué está pasando».",
+      en: "RutaSegura map of Morelia with two transit routes, their vehicles and the “Where are you going?” and “What's happening” buttons.",
+    },
     case: {
       // TODO(paulo): confirma el planteamiento exacto del reto de HackaPony 2026.
       problem: {
@@ -85,6 +93,16 @@ export const projects = [
   },
   {
     id: "kuni",
+    featured: true,
+    // Fuente: ciclo del MVP en el README de Kuni.
+    flow: [
+      { es: "Alta y consentimiento", en: "Sign-up and consent" },
+      { es: "Receta y monitoreo", en: "Prescription and monitoring" },
+      { es: "Mensaje por WhatsApp", en: "WhatsApp message" },
+      { es: "Respuesta o vencimiento", en: "Reply or timeout" },
+      { es: "Alerta con reglas", en: "Rule-based alert" },
+      { es: "Revisión médica", en: "Medical review" },
+    ],
     year: 2026,
     title: "Kuni",
     period: { es: "sep 2026", en: "Sep 2026" },
@@ -117,6 +135,53 @@ export const projects = [
       note: {
         es: "Las migraciones, la API y los webhooks fueron sobre todo de César.",
         en: "Migrations, the API and webhooks were mostly César's work.",
+      },
+    },
+  },
+  {
+    id: "cfdi",
+    featured: true,
+    // Fuente: README, descripción del repo y pantallas del gestor.
+    flow: [
+      { es: "Carga de XML, PDF o foto", en: "XML, PDF or photo upload" },
+      { es: "Lectura del CFDI", en: "CFDI reading" },
+      { es: "Validación", en: "Validation" },
+      { es: "Clasificación propuesta", en: "Suggested classification" },
+      { es: "Revisión del contador", en: "Accountant review" },
+      { es: "Resumen del periodo", en: "Period summary" },
+    ],
+    year: 2026,
+    title: { es: "Gestor de facturas CFDI", en: "CFDI invoice manager" },
+    period: { es: "dic 2026", en: "Dec 2026" },
+    context: { es: "Proyecto escolar en equipo", en: "Team school project" },
+    team: null,
+    role: { es: "Front-end: revisión, carga y accesibilidad", en: "Front end: review, upload and accessibility" },
+    // Commits propios sin merges en TonyMed12/gestor-cfdi, al 21 dic 2026.
+    commits: 8,
+    summary: {
+      es: "Aplicación web para despachos contables: lee y valida facturas electrónicas mexicanas (CFDI), propone su clasificación y resume cada periodo. La decisión final siempre es del contador.",
+      en: "Web app for accounting firms: it reads and validates Mexican electronic invoices (CFDI), suggests how to classify them and summarizes each period. The accountant always makes the final decision.",
+    },
+    stack: ["Next.js", "TypeScript", "Tailwind CSS", "Supabase"],
+    demo: null,
+    code: "https://github.com/TonyMed12/gestor-cfdi",
+    image: null,
+    case: {
+      problem: {
+        es: "Reunir las facturas de cada cliente de un despacho y revisarlas sin perder de vista por qué el sistema propone cada categoría.",
+        en: "Gather the invoices of each client of an accounting firm and review them without losing sight of why the system suggests each category.",
+      },
+      contribution: {
+        es: "8 commits propios en las pantallas. La revisión muestra la confianza, el motivo y la alternativa de cada concepto; la carga ya no cuenta como fallido un archivo guardado pero excluido o cancelado; el detalle aclara si una factura es gasto o ingreso del cliente, y los botones conservan su nombre accesible mientras cargan.",
+        en: "8 commits of my own on the screens. The review shows the confidence, reason and alternative for each item; uploads no longer count a saved but excluded or cancelled file as failed; the detail view states whether an invoice is an expense or income for the client, and buttons keep their accessible name while loading.",
+      },
+      result: {
+        es: "El contador ve en la misma pantalla la clasificación propuesta y las razones para aprobarla o corregirla.",
+        en: "The accountant sees the suggested classification and the reasons to approve or correct it on the same screen.",
+      },
+      note: {
+        es: "La lectura y validación de facturas, la clasificación y la base de datos fueron trabajo de mis compañeros. Yo entré en la etapa final, en las pantallas.",
+        en: "Invoice reading and validation, classification and the database were my teammates' work. I joined in the final stage, on the screens.",
       },
     },
   },
@@ -159,10 +224,31 @@ export const projects = [
     },
   },
   {
+    id: "lms",
+    year: 2025,
+    title: { es: "Inteligencia de negocios aplicada a un LMS", en: "Business intelligence applied to an LMS" },
+    period: { es: "may 2025", en: "May 2025" },
+    context: { es: "Feria de Proyectos de Investigación Tecnológica, 7.ª edición", en: "Technological Research Project Fair, 7th edition" },
+    award: { es: "1er lugar", en: "1st place" },
+    team: null,
+    // Fuente: CV y diploma del 23 de mayo de 2025.
+    role: { es: "Datos y dashboards", en: "Data and dashboards" },
+    commits: null,
+    summary: {
+      es: "Solución de inteligencia de negocios integrada en Moodle: procesa los datos que genera la plataforma y los muestra en dashboards para analizar el desempeño académico y apoyar decisiones.",
+      en: "Business intelligence solution integrated into Moodle: it processes the data the platform generates and shows it in dashboards to analyze academic performance and support decisions.",
+    },
+    stack: ["Moodle"],
+    demo: null,
+    code: null,
+    image: null,
+    case: null,
+  },
+  {
     id: "ia",
     year: 2026,
     title: "Inteligencia Artificial",
-    context: { es: "Coursework", en: "Coursework" },
+    context: { es: "Materia de la carrera", en: "Coursework" },
     team: null,
     role: { es: "Proyectos de la materia", en: "Course projects" },
     commits: null,
