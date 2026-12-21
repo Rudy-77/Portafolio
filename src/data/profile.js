@@ -1,4 +1,5 @@
 import iaGame from "../assets/capturas/ia-juego.webp";
+import kuniModel from "../assets/capturas/kuni-prediccion.webp";
 import iaLora from "../assets/capturas/ia-lora.webp";
 
 // Contenido del perfil: contacto, trayectoria, crecimiento y formación.
@@ -84,20 +85,16 @@ export const applied = {
   items: [
     {
       id: "kuni-ml",
+      demo: true,
+      shots: [
+        { src: kuniModel, alt: { es: "Panel predictivo en el expediente, marcado como no validado clínicamente", en: "Predictive panel in the patient record, labeled as not clinically validated" } },
+      ],
       title: { es: "Modelo de riesgo de Kuni", en: "Kuni risk model" },
       text: {
         es: "Microservicio en FastAPI y scikit-learn que estima el riesgo de descompensación con 17 variables. Es un panel extra, sin validación clínica, y nunca dispara alertas por sí solo.",
         en: "FastAPI and scikit-learn microservice that estimates decompensation risk from 17 variables. It is an extra panel, not clinically validated, and never triggers alerts on its own.",
       },
       link: { href: "#kuni", label: { es: "Ver Kuni", en: "See Kuni" } },
-    },
-    {
-      id: "aderis",
-      title: { es: "ADERIS CARE", en: "ADERIS CARE" },
-      text: {
-        es: "Participé en el desarrollo de un modelo de apoyo a la detección de melanoma, presentado en la etapa local de Innovatec 2026.",
-        en: "I took part in developing a model to support melanoma detection, presented at the local stage of Innovatec 2026.",
-      },
     },
     {
       id: "materia",
@@ -111,6 +108,14 @@ export const applied = {
         en: "A pygame game that learns to dodge, two CNNs in Keras (0.9782 accuracy on faces and 0.4903 on disasters) and a Stable Diffusion fine-tuning with LoRA.",
       },
       link: { href: "https://github.com/Rudy-77/IA", label: { es: "Ver código", en: "View code" } },
+    },
+    {
+      id: "aderis",
+      title: { es: "ADERIS CARE", en: "ADERIS CARE" },
+      text: {
+        es: "Participé en el desarrollo de un modelo de apoyo a la detección de melanoma, presentado en la etapa local de Innovatec 2026.",
+        en: "I took part in developing a model to support melanoma detection, presented at the local stage of Innovatec 2026.",
+      },
     },
   ],
 };

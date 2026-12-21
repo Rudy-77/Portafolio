@@ -35,10 +35,10 @@ export default function AppliedAI() {
 
       <ul className="mt-14 grid gap-x-10 gap-y-14 md:grid-cols-2">
         {items.map((it) => (
-          <li key={it.id} className={it.shots ? "md:col-start-2 md:row-span-2 md:row-start-1" : ""}>
-            {it.shots && <div className="mb-5"><Gallery shots={it.shots} name={tr(it.title)} /></div>}
+          <li key={it.id} className={it.shots ? "" : "md:col-span-2"}>
+            {it.shots && <div className="mb-5"><Gallery demo={it.demo} shots={it.shots} name={tr(it.title)} /></div>}
             <h3 className="text-xl font-semibold">{tr(it.title)}</h3>
-            <p className="mt-2 text-ink-700 dark:text-ink-300">{tr(it.text)}</p>
+            <p className="mt-2 max-w-prose text-ink-700 dark:text-ink-300">{tr(it.text)}</p>
             {it.link && (
               <a
                 href={it.link.href}
