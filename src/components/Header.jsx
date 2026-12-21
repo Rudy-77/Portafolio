@@ -1,3 +1,4 @@
+import { useEffect, useRef } from "react";
 import { useLang } from "../context/LanguageContext";
 import { useTheme } from "../context/ThemeContext";
 import useActiveSection from "../hooks/useActiveSection";
@@ -26,6 +27,15 @@ export default function Header() {
   const { tr, lang, toggleLang } = useLang();
   const { theme, toggleTheme } = useTheme();
   const active = useActiveSection(SECTIONS.map((s) => s.id));
+  const navRef = useRef(null);
+
+  // En el celular el menú se desliza: mantiene a la vista la sección actual.
+  useEffect(() => {
+    const nav = navRef.current;
+    const link = nav?.querySelector('[aria-current="true"]');
+    if (!link) return;
+    nav.scrollTo({ left: link.offsetLeft - (nav.clientWidth - link.offsetWidth) / 2 });
+  }, [active, lang]);
 
   return (
     <header className="fixed inset-x-0 top-0 z-50 border-b border-ink-200 bg-white/85 backdrop-blur dark:border-ink-800 dark:bg-ink-950/85">
@@ -59,8 +69,9 @@ export default function Header() {
         </div>
 
         <nav
+          ref={navRef}
           aria-label={tr("Secciones", "Sections")}
-          className="order-last lg:order-2 w-full lg:w-auto -mx-4 sm:-mx-5 lg:mx-0 px-4 sm:px-5 lg:px-0 overflow-x-auto"
+          className="order-last lg:order-2 relative w-full lg:w-auto -mx-4 sm:-mx-5 lg:mx-0 px-4 sm:px-5 lg:px-0 overflow-x-auto"
         >
           <ul className="flex items-center gap-1 pb-2 lg:pb-0 text-sm whitespace-nowrap">
             {SECTIONS.map((s) => {
