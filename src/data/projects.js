@@ -30,11 +30,10 @@ export const projects = [
         es: "Front-end y experiencia móvil: 64 commits propios, casi todos en componentes, sobre todo el panel del mapa y la experiencia en celular.",
         en: "Front end and mobile experience: 64 commits of my own, almost all in components, mainly the map panel and the phone experience.",
       },
-      // TODO(paulo): confirma cuántas de las 23 rutas aparecen hoy en la app desplegada.
-      // El repo (RUTAS_VERIFICADAS.md) revisa 23 rutas y marca 13 como verificadas.
+      // Fuente: RUTAS_VERIFICADAS.md y src/data/routes.json del repo.
       result: {
-        es: "🏆 1er lugar. La app quedó desplegada con rutas de Morelia (23 rutas revisadas en el proyecto), selector «¿A dónde vas?» y reportes de incidentes.",
-        en: "🏆 1st place. The app was deployed with Morelia routes (23 routes reviewed in the project), a “Where are you going?” selector and incident reports.",
+        es: "🏆 1er lugar. La app quedó desplegada con 13 rutas de Morelia, 5 de ellas verificadas con OpenStreetMap y Moovit, selector «¿A dónde vas?» y reportes de incidentes.",
+        en: "🏆 1st place. The app was deployed with 13 Morelia routes, 5 of them verified against OpenStreetMap and Moovit, a “Where are you going?” selector and incident reports.",
       },
       note: {
         es: "El esquema de la base de datos, las políticas RLS, los triggers y el tiempo real fueron principalmente de César. Las unidades están simuladas (no hay GPS) y las rutas vienen de OpenStreetMap, no son datos oficiales.",
