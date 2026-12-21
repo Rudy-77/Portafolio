@@ -1,5 +1,6 @@
 import * as M from "motion/react-m";
 import { Bay } from "./Aqueduct";
+import CountUp from "./fx/CountUp";
 import { useLang } from "../context/LanguageContext";
 import { highlights } from "../data/profile";
 
@@ -25,7 +26,7 @@ function Extension({ side, className = "" }) {
 export default function Arcade() {
   const { tr } = useLang();
   return (
-    <div className="overflow-hidden">
+    <div className="relative overflow-hidden">
       <ul className="mx-auto grid w-max grid-cols-2 lg:grid-cols-4">
         {highlights.map((h, i) => {
           const delay = 0.3 + i * 0.12;
@@ -40,13 +41,14 @@ export default function Arcade() {
                 animate={{ opacity: 1 }}
                 transition={{ duration: 0.4, delay: delay + 0.8 }}
               >
-                <p className="display text-4xl text-cantera-700 dark:text-cantera-300 sm:text-5xl">{tr(h.value)}</p>
+                <p className="display text-4xl text-cantera-700 dark:text-cantera-300 sm:text-5xl"><CountUp value={tr(h.value)} delay={delay + 0.6} /></p>
                 <p className="mt-2 px-1.5 text-balance text-xs leading-snug text-ink-700 dark:text-ink-200 sm:text-sm">{tr(h.label)}</p>
               </M.div>
             </li>
           );
         })}
       </ul>
+      <span aria-hidden="true" className="channel" />
     </div>
   );
 }

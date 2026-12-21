@@ -37,6 +37,7 @@ function Buttress({ x }) {
 // se colocan desde los arranques hasta la clave.
 export function Bay({ index = 0, delay = null, className = "" }) {
   const clip = useId();
+  const light = useId();
   const cx = BAY / 2;
   const Voussoir = delay == null ? "path" : M.path;
   return (
@@ -45,6 +46,11 @@ export function Bay({ index = 0, delay = null, className = "" }) {
         <clipPath id={clip}>
           <path d={archPath(cx, SPRING, R, H + 6)} />
         </clipPath>
+        <radialGradient id={light} cx="0.5" cy="1" r="0.85">
+          <stop offset="0" stopColor="#ffd9a0" stopOpacity="0.95" />
+          <stop offset="0.35" stopColor="#f2a35e" stopOpacity="0.5" />
+          <stop offset="1" stopColor="#c9665a" stopOpacity="0" />
+        </radialGradient>
       </defs>
       <rect width={BAY} height={H + 6} fill={MORTAR} />
       <g transform={`translate(${-(index % 2) * BAY} 0)`}>
@@ -75,6 +81,18 @@ export function Bay({ index = 0, delay = null, className = "" }) {
           <path key={y} d={`M${cx + R - DEPTH - 4} ${y + 3}L${cx + R} ${y}`} stroke={MORTAR} strokeWidth="1.6" />
         ))}
         <path d={archPath(cx - DEPTH, SPRING + 3, R, H + 6)} className="fill-ink-50 dark:fill-ink-950" />
+        {/* Lámpara al pie del vano: parpadea al encenderse, como la iluminación nocturna del acueducto */}
+        <M.rect
+          x={cx - R}
+          y={H - 190}
+          width={R * 2 - DEPTH}
+          height="200"
+          fill={`url(#${light})`}
+          initial={{ opacity: 0 }}
+          whileInView={{ opacity: [0, 0.8, 0.15, 0.9, 0.5, 1] }}
+          viewport={{ once: true }}
+          transition={{ duration: 1.1, delay: (delay ?? index * 0.12) + 0.9 }}
+        />
       </g>
     </svg>
   );
