@@ -73,10 +73,10 @@ export function NextIcon({ className = "w-5 h-5" }) {
   return (
     <svg aria-hidden="true" focusable="false" viewBox="0 0 256 256" className={className}>
       <circle cx="128" cy="128" r="120" fill="currentColor"/>
-      <g style={{ stroke: "rgb(var(--bg))" }} strokeWidth="14" fill="none">
+      <g className="stroke-white dark:stroke-slate-900" strokeWidth="14" fill="none">
         <path d="M168 180L96 76"/>
         <path d="M96 84v88"/>
-        <path d="M128 76h42"/>
+        <path d="M160 76v64"/>
       </g>
     </svg>
   );
