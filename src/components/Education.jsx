@@ -14,8 +14,8 @@ export default function Education() {
           <p className="mt-1 text-sm text-ink-700 dark:text-ink-300">{tr(education.school)}</p>
           <p className="mt-3 text-sm text-ink-600 dark:text-ink-400">
             {tr(
-              "Residencia profesional: 11 ene – 11 jun 2027, desarrollo web y de software.",
-              "Professional residency: Jan 11 – Jun 11, 2027, web and software development."
+              "Egreso estimado: 2027. Busco residencia profesional en desarrollo web y de software.",
+              "Expected graduation: 2027. Looking for a professional residency in web and software development."
             )}
           </p>
         </SpotlightCard>
