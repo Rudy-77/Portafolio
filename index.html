@@ -1,10 +1,42 @@
 <!doctype html>
-<html lang="en">
+<html lang="es">
   <head>
     <meta charset="UTF-8" />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Portafolio — Paulo César Pérez Martínez</title>
+    <title>Paulo César Pérez Martínez — Desarrollo web y de software</title>
+    <meta
+      name="description"
+      content="Portafolio de Paulo César Pérez Martínez, estudiante de Ingeniería en Sistemas Computacionales en el Instituto Tecnológico de Morelia. Busco residencia profesional en desarrollo web y de software (ene–jun 2027, Morelia)."
+    />
+    <meta name="author" content="Paulo César Pérez Martínez" />
+    <meta name="theme-color" content="#020617" />
+    <meta property="og:type" content="website" />
+    <meta property="og:locale" content="es_MX" />
+    <meta property="og:locale:alternate" content="en_US" />
+    <meta property="og:title" content="Paulo César Pérez Martínez — Desarrollo web y de software" />
+    <meta
+      property="og:description"
+      content="Proyectos, casos de estudio y trayectoria. 1er lugar en HackaPony 2026. Busco residencia profesional ene–jun 2027 en Morelia."
+    />
+    <meta property="og:url" content="https://portafolio-six-neon-39.vercel.app/" />
+    <meta property="og:image" content="https://portafolio-six-neon-39.vercel.app/og.png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="Paulo César Pérez Martínez, desarrollo web y de software" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <script>
+      // Tema oscuro por defecto; aplica la preferencia guardada antes de pintar para evitar parpadeo.
+      (function () {
+        var theme = "dark";
+        try {
+          var saved = localStorage.getItem("theme");
+          if (saved === "light" || saved === "dark") theme = saved;
+        } catch (e) {}
+        document.documentElement.classList.toggle("dark", theme === "dark");
+        document.documentElement.style.colorScheme = theme;
+      })();
+    </script>
   </head>
   <body>
     <div id="root"></div>

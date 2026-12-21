@@ -1,17 +1,15 @@
-
 function cn(...classes) {
   return classes.filter(Boolean).join(" ");
 }
 
 const variants = {
   primary:
-    "bg-gray-900 text-white hover:bg-gray-950 focus-visible:ring-gray-900",
+    "bg-sky-700 text-white hover:bg-sky-800 dark:bg-sky-300 dark:text-slate-950 dark:hover:bg-sky-200",
   secondary:
-    "border border-gray-300 bg-white hover:bg-gray-900 hover:text-white hover:border-gray-900 focus-visible:ring-gray-900",
+    "border border-slate-300 bg-white text-slate-900 hover:bg-slate-100 dark:border-slate-700 dark:bg-slate-900 dark:text-slate-100 dark:hover:bg-slate-800",
   ghost:
-    "bg-transparent hover:bg-gray-900 hover:text-white focus-visible:ring-gray-900",
-  link:
-    "bg-transparent text-blue-600 hover:underline px-0 py-0 focus-visible:ring-blue-500",
+    "bg-transparent text-slate-800 hover:bg-slate-200 dark:text-slate-200 dark:hover:bg-slate-800",
+  link: "bg-transparent text-sky-800 hover:underline px-0 py-0 dark:text-sky-300",
 };
 
 const sizes = {
@@ -37,11 +35,9 @@ function Button({
     <Comp
       href={href}
       className={cn(
-        // base
         "inline-flex items-center justify-center gap-2 rounded-xl font-medium",
-        "transition-colors duration-200 focus:outline-none",
-        "transition-transform duration-200 ease-out hover:scale-105 active:scale-100",
-        "focus-visible:ring-2 disabled:opacity-50 disabled:pointer-events-none",
+        "transition-colors duration-200 motion-safe:transition-transform motion-safe:hover:-translate-y-0.5",
+        "disabled:opacity-50 disabled:pointer-events-none",
         sizes[size],
         variants[variant],
         className
