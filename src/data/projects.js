@@ -184,9 +184,10 @@ export const projects = [
         es: "Proyecto 2: exactitud de prueba de 0.9782 en el modelo de caras y de 0.4903 en el de catástrofes.",
         en: "Project 2: test accuracy of 0.9782 on the faces model and 0.4903 on the disasters model.",
       },
+      noteTitle: { es: "Nota", en: "Note" },
       note: {
-        es: "El 0.4903 es un resultado modesto y lo reporto tal cual; el repositorio documenta los experimentos. Repositorio personal de la materia.",
-        en: "0.4903 is a modest result and I report it as it is; the repository documents the experiments. Personal course repository.",
+        es: "El 0.4903 es un resultado modesto y lo reporto tal cual; el repositorio documenta los experimentos. Repositorio de la materia.",
+        en: "0.4903 is a modest result and I report it as it is; the repository documents the experiments. Course repository.",
       },
     },
   },
