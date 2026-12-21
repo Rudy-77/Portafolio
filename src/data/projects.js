@@ -130,8 +130,8 @@ export const projects = [
       en: "Web platform to manage pet adoptions: catalog, requests, appointments, post-adoption follow-up and an admin panel.",
     },
     stack: ["Next.js", "Supabase"],
-    // El enlace sale del campo «homepage» del repositorio en GitHub.
-    demo: "https://caamorelia.vercel.app",
+    // https://caamorelia.vercel.app (campo «homepage» del repo) respondió 503, despliegue en pausa, el 21 dic 2026.
+    demo: null,
     code: "https://github.com/TonyMed12/Adopciones-CAAM",
     image: null,
     case: {
@@ -140,13 +140,13 @@ export const projects = [
         en: "Organize the CAAM adoption process: from catalog and request to appointment and follow-up.",
       },
       contribution: {
-        es: "Front-end (componentes, páginas y dashboards) y el módulo de cifrado AES-256-GCM. 18 commits propios.",
-        en: "Front end (components, pages and dashboards) and the AES-256-GCM encryption module. 18 commits of my own.",
+        es: "Front-end (componentes, páginas y dashboards) y módulo de cifrado AES-256-GCM (funciones encrypt/decrypt) listo para integrarse. 18 commits propios.",
+        en: "Front end (components, pages and dashboards) and an AES-256-GCM encryption module (encrypt/decrypt functions) ready to be integrated. 18 commits of my own.",
       },
-      // TODO(paulo): confirma qué datos protege el módulo de cifrado y el estado de uso real del sitio.
+      // TODO(paulo): confirma qué datos protegerá o protege el módulo de cifrado y el uso real del sitio.
       result: {
-        es: "Sitio desplegado con catálogo, solicitudes, citas, seguimiento y panel administrativo.",
-        en: "Deployed site with catalog, requests, appointments, follow-up and admin panel.",
+        es: "La plataforma incluye catálogo, solicitudes, citas, seguimiento y panel administrativo.",
+        en: "The platform includes a catalog, requests, appointments, follow-up and an admin panel.",
       },
       note: {
         es: "La API y la base de datos fueron sobre todo de José Antonio.",
