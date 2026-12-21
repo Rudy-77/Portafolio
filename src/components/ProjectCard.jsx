@@ -16,15 +16,15 @@ export default function ProjectCard({ project: p, delay = 0 }) {
               src={p.image}
               alt={tr(p.imageAlt)}
               loading="lazy"
-              className="mb-4 aspect-video w-full rounded-xl border border-slate-200 object-cover object-top dark:border-slate-800"
+              className="mb-4 aspect-video w-full rounded-xl border border-ink-200 object-cover object-top dark:border-ink-800"
             />
           )}
 
           <div className="flex flex-wrap items-center gap-2 text-xs">
-            <span className="rounded-full border border-slate-300 px-2.5 py-1 text-slate-700 dark:border-slate-700 dark:text-slate-300">
+            <span className="rounded-full border border-ink-300 px-2.5 py-1 text-ink-700 dark:border-ink-700 dark:text-ink-300">
               {p.year}
             </span>
-            <span className="text-slate-600 dark:text-slate-400">{tr(p.context)}</span>
+            <span className="text-ink-600 dark:text-ink-400">{tr(p.context)}</span>
             {p.award && (
               <span className="rounded-full border border-amber-400 bg-amber-100 px-2.5 py-1 font-medium text-amber-950 dark:border-amber-400/50 dark:bg-amber-400/10 dark:text-amber-200">
                 <span aria-hidden="true">🏆 </span>
@@ -36,15 +36,15 @@ export default function ProjectCard({ project: p, delay = 0 }) {
           <h3 id={`${p.id}-title`} className="mt-3 text-xl font-semibold tracking-tight">
             {p.title}
           </h3>
-          {p.team && <p className="mt-1 text-sm text-slate-600 dark:text-slate-400">{tr(p.team)}</p>}
-          <p className="mt-3 text-sm text-slate-700 dark:text-slate-300">{tr(p.summary)}</p>
+          {p.team && <p className="mt-1 text-sm text-ink-600 dark:text-ink-400">{tr(p.team)}</p>}
+          <p className="mt-3 text-sm text-ink-700 dark:text-ink-300">{tr(p.summary)}</p>
 
           <dl className="mt-4 grid grid-cols-[auto,1fr] gap-x-3 gap-y-1 text-sm">
-            <dt className="text-slate-600 dark:text-slate-400">{tr("Mi rol", "My role")}</dt>
+            <dt className="text-ink-600 dark:text-ink-400">{tr("Mi rol", "My role")}</dt>
             <dd className="font-medium">{tr(p.role)}</dd>
             {p.commits != null && (
               <>
-                <dt className="text-slate-600 dark:text-slate-400">{tr("Commits propios", "My commits")}</dt>
+                <dt className="text-ink-600 dark:text-ink-400">{tr("Commits propios", "My commits")}</dt>
                 <dd className="font-medium">{p.commits}</dd>
               </>
             )}
@@ -52,7 +52,7 @@ export default function ProjectCard({ project: p, delay = 0 }) {
 
           <ul className="mt-4 flex flex-wrap gap-2 text-xs" aria-label={tr("Tecnologías", "Technologies")}>
             {p.stack.map((t) => (
-              <li key={t} className="rounded-full border border-slate-300 px-2.5 py-1 text-slate-700 dark:border-slate-700 dark:text-slate-300">
+              <li key={t} className="rounded-full border border-ink-300 px-2.5 py-1 text-ink-700 dark:border-ink-700 dark:text-ink-300">
                 {t}
               </li>
             ))}

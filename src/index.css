@@ -8,10 +8,10 @@
     scroll-padding-top: 7.5rem;
   }
   body {
-    @apply bg-slate-50 text-slate-900 antialiased dark:bg-slate-950 dark:text-slate-100;
+    @apply bg-ink-50 text-ink-900 antialiased dark:bg-ink-950 dark:text-ink-100;
   }
   :focus-visible {
-    @apply outline outline-2 outline-offset-2 outline-sky-700 dark:outline-sky-300;
+    @apply outline outline-2 outline-offset-2 outline-cantera-700 dark:outline-cantera-300;
   }
 }
 
@@ -39,10 +39,10 @@
   pointer-events: none;
   opacity: 0;
   transition: opacity 0.3s ease;
-  background: radial-gradient(320px circle at var(--mx, 50%) var(--my, 50%), rgb(3 105 161 / 0.1), transparent 60%);
+  background: radial-gradient(320px circle at var(--mx, 50%) var(--my, 50%), rgb(143 58 53 / 0.08), transparent 60%);
 }
 .dark .spot::before {
-  background: radial-gradient(320px circle at var(--mx, 50%) var(--my, 50%), rgb(125 211 252 / 0.1), transparent 60%);
+  background: radial-gradient(320px circle at var(--mx, 50%) var(--my, 50%), rgb(238 169 157 / 0.12), transparent 60%);
 }
 .spot:hover::before {
   opacity: 1;

@@ -5,9 +5,9 @@ export default function TechBadge({ name, Icon, href }) {
       href={href}
       target={href ? "_blank" : undefined}
       rel={href ? "noreferrer" : undefined}
-      className="flex items-center gap-2 rounded-xl border border-slate-300 bg-white px-3 py-2 text-sm
-                 text-slate-800 transition hover:shadow-sm motion-safe:hover:-translate-y-0.5
-                 dark:border-slate-700 dark:bg-slate-900 dark:text-slate-100"
+      className="flex items-center gap-2 rounded-xl border border-ink-300 bg-white px-3 py-2 text-sm
+                 text-ink-800 transition hover:shadow-sm motion-safe:hover:-tranink-y-0.5
+                 dark:border-ink-700 dark:bg-ink-900 dark:text-ink-100"
       title={name}
     >
       <Icon className="w-5 h-5" />

@@ -11,8 +11,8 @@ export default function Education() {
       <Reveal>
         <SpotlightCard className="p-5 max-w-xl">
           <h3 className="font-semibold">{tr(education.degree)}</h3>
-          <p className="mt-1 text-sm text-slate-700 dark:text-slate-300">{tr(education.school)}</p>
-          <p className="mt-3 text-sm text-slate-600 dark:text-slate-400">
+          <p className="mt-1 text-sm text-ink-700 dark:text-ink-300">{tr(education.school)}</p>
+          <p className="mt-3 text-sm text-ink-600 dark:text-ink-400">
             {tr(
               "Residencia profesional: 11 ene – 11 jun 2027, desarrollo web y de software.",
               "Professional residency: Jan 11 – Jun 11, 2027, web and software development."

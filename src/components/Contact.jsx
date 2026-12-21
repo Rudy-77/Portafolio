@@ -22,12 +22,12 @@ export default function Contact() {
                 href={c.href}
                 target={external ? "_blank" : undefined}
                 rel={external ? "noreferrer" : undefined}
-                className="flex items-center gap-3 p-3 transition-colors hover:border-sky-700 dark:hover:border-sky-300"
+                className="flex items-center gap-3 p-3 transition-colors hover:border-cantera-700 dark:hover:border-cantera-300"
               >
                 <img src={c.icon} alt="" className="h-6 w-6 rounded bg-white p-[2px]" />
                 <span className="flex flex-col">
                   <span className="font-medium">{tr(c.name)}</span>
-                  <span className="text-sm text-slate-600 dark:text-slate-400">{tr(c.label)}</span>
+                  <span className="text-sm text-ink-600 dark:text-ink-400">{tr(c.label)}</span>
                 </span>
               </SpotlightCard>
             </Reveal>

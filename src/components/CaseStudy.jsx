@@ -20,7 +20,7 @@ export default function CaseStudy({ project }) {
         aria-expanded={open}
         aria-controls={panelId}
         onClick={() => setOpen((o) => !o)}
-        className="inline-flex items-center gap-2 rounded-lg px-1 py-1 text-sm font-semibold text-sky-800 hover:underline dark:text-sky-300"
+        className="inline-flex items-center gap-2 rounded-lg px-1 py-1 text-sm font-semibold text-cantera-800 hover:underline dark:text-cantera-300"
       >
         {open ? tr("Ocultar caso de estudio", "Hide case study") : tr("Ver caso de estudio", "View case study")}
         <svg
@@ -37,7 +37,7 @@ export default function CaseStudy({ project }) {
           {rows.map((r) => (
             <div key={r.key}>
               <h4 className="font-semibold">{r.label}</h4>
-              <p className="mt-1 text-slate-700 dark:text-slate-300">{tr(r.text)}</p>
+              <p className="mt-1 text-ink-700 dark:text-ink-300">{tr(r.text)}</p>
             </div>
           ))}
           <div className="rounded-xl border border-amber-400 bg-amber-100 p-3 text-amber-950 dark:border-amber-400/40 dark:bg-amber-400/10 dark:text-amber-100">

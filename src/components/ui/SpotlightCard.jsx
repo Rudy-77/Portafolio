@@ -19,7 +19,7 @@ export default function SpotlightCard({ as: Tag = "div", className = "", childre
     <Tag
       ref={ref}
       onMouseMove={onMove}
-      className={`spot rounded-2xl border border-slate-300 bg-white shadow-sm dark:border-slate-800 dark:bg-slate-900 ${className}`}
+      className={`spot rounded-2xl border border-ink-300 bg-white shadow-sm dark:border-ink-800 dark:bg-ink-900 ${className}`}
       {...props}
     >
       {children}

@@ -18,12 +18,12 @@ export default function Timeline() {
       title={tr("Trayectoria", "Timeline")}
       intro={tr("Proyectos de equipo, del más antiguo al más reciente.", "Team projects, from oldest to most recent.")}
     >
-      <ol className="space-y-8 border-l-2 border-slate-300 pl-6 dark:border-slate-700">
+      <ol className="space-y-8 border-l-2 border-ink-300 pl-6 dark:border-ink-700">
         {years.map((y, yi) => (
           <Reveal as="li" key={y} delay={yi * 80} className="relative">
             <span
               aria-hidden="true"
-              className="absolute -left-[33px] top-1 h-3 w-3 rounded-full bg-sky-700 ring-4 ring-slate-50 dark:bg-sky-300 dark:ring-slate-950"
+              className="absolute -left-[33px] top-1 h-3 w-3 rounded-full bg-cantera-700 ring-4 ring-ink-50 dark:bg-cantera-300 dark:ring-ink-950"
             />
             <h3 className="text-lg font-semibold">{y}</h3>
             <ul className="mt-2 space-y-2">
@@ -31,10 +31,10 @@ export default function Timeline() {
                 .filter((p) => p.year === y)
                 .map((p) => (
                   <li key={p.id} className="text-sm">
-                    <a href={`#${p.id}-title`} className="font-medium text-sky-800 hover:underline dark:text-sky-300">
+                    <a href={`#${p.id}-title`} className="font-medium text-cantera-800 hover:underline dark:text-cantera-300">
                       {p.title}
                     </a>
-                    <span className="text-slate-600 dark:text-slate-400"> · {tr(p.period)} — {tr(p.role)}</span>
+                    <span className="text-ink-600 dark:text-ink-400"> · {tr(p.period)} — {tr(p.role)}</span>
                   </li>
                 ))}
             </ul>

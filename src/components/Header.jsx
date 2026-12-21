@@ -4,8 +4,8 @@ import useActiveSection from "../hooks/useActiveSection";
 import { SECTIONS } from "../data/sections";
 
 const toggleCls =
-  "h-9 min-w-9 px-2.5 rounded-lg border border-slate-300 text-sm font-medium text-slate-800 " +
-  "hover:bg-slate-100 dark:border-slate-700 dark:text-slate-100 dark:hover:bg-slate-800";
+  "h-9 min-w-9 px-2.5 rounded-lg border border-ink-300 text-sm font-medium text-ink-800 " +
+  "hover:bg-ink-100 dark:border-ink-700 dark:text-ink-100 dark:hover:bg-ink-800";
 
 export default function Header() {
   const { tr, lang, toggleLang } = useLang();
@@ -13,7 +13,7 @@ export default function Header() {
   const active = useActiveSection(SECTIONS.map((s) => s.id));
 
   return (
-    <header className="fixed inset-x-0 top-0 z-50 border-b border-slate-200 bg-white/85 backdrop-blur dark:border-slate-800 dark:bg-slate-950/85">
+    <header className="fixed inset-x-0 top-0 z-50 border-b border-ink-200 bg-white/85 backdrop-blur dark:border-ink-800 dark:bg-ink-950/85">
       <div className="mx-auto flex max-w-5xl flex-wrap items-center justify-between gap-x-4 px-4 sm:px-5">
         <a href="#hero" className="h-12 flex items-center font-semibold tracking-tight">
           <span className="sm:hidden">Paulo C. Pérez</span>
@@ -58,8 +58,8 @@ export default function Header() {
                     className={
                       "block rounded-lg px-3 py-1.5 transition-colors " +
                       (isActive
-                        ? "bg-slate-900 text-white dark:bg-sky-300 dark:text-slate-950"
-                        : "text-slate-700 hover:bg-slate-100 dark:text-slate-300 dark:hover:bg-slate-800")
+                        ? "bg-ink-900 text-white dark:bg-cantera-300 dark:text-ink-950"
+                        : "text-ink-700 hover:bg-ink-100 dark:text-ink-300 dark:hover:bg-ink-800")
                     }
                   >
                     {tr(s.es, s.en)}

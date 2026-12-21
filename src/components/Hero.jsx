@@ -13,7 +13,7 @@ export default function Hero() {
 
   return (
     <section id="hero" aria-labelledby="hero-title" className="pt-28 md:pt-36 pb-12 md:pb-16">
-      <p className="text-sm font-medium text-sky-800 dark:text-sky-300">
+      <p className="text-sm font-medium text-cantera-800 dark:text-cantera-300">
         {tr(
           "Estudiante de Ing. en Sistemas Computacionales · Instituto Tecnológico de Morelia",
           "Computer Systems Engineering student · Instituto Tecnológico de Morelia"
@@ -27,7 +27,7 @@ export default function Hero() {
         )}
       </h1>
 
-      <p className="mt-4 max-w-2xl text-lg text-slate-600 dark:text-slate-400">
+      <p className="mt-4 max-w-2xl text-lg text-ink-600 dark:text-ink-400">
         {tr(
           "Soy Paulo César Pérez Martínez. Construyo con React, Next.js y Spring Boot, y quiero seguir creciendo en un equipo de software.",
           "I'm Paulo César Pérez Martínez. I build with React, Next.js and Spring Boot, and I want to keep growing on a software team."
@@ -39,7 +39,7 @@ export default function Hero() {
           <span aria-hidden="true">🏆</span>
           {tr("1er lugar · HackaPony 2026", "1st place · HackaPony 2026")}
         </li>
-        <li className="inline-flex items-center rounded-full border border-slate-300 px-3 py-1.5 text-slate-700 dark:border-slate-700 dark:text-slate-300">
+        <li className="inline-flex items-center rounded-full border border-ink-300 px-3 py-1.5 text-ink-700 dark:border-ink-700 dark:text-ink-300">
           {tr(
             "Busco residencia profesional · ene–jun 2027 · Morelia",
             "Looking for a professional residency · Jan–Jun 2027 · Morelia"

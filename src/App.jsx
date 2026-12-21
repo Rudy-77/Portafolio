@@ -13,8 +13,8 @@ import Contact from "./components/Contact";
 function Footer() {
   const { tr } = useLang();
   return (
-    <footer className="mt-8 border-t border-slate-200 py-6 dark:border-slate-800">
-      <div className="mx-auto flex max-w-5xl items-center justify-between px-4 text-sm text-slate-600 dark:text-slate-400 sm:px-5">
+    <footer className="mt-8 border-t border-ink-200 py-6 dark:border-ink-800">
+      <div className="mx-auto flex max-w-5xl items-center justify-between px-4 text-sm text-ink-600 dark:text-ink-400 sm:px-5">
         <p>© {new Date().getFullYear()} Paulo César Pérez Martínez</p>
         <a href="#hero" className="rounded hover:underline">
           {tr("Volver arriba", "Back to top")}
