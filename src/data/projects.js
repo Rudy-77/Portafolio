@@ -3,7 +3,9 @@
 // `featured` marca los proyectos destacados.
 // Lo que no está verificado queda como TODO(paulo) con un texto neutro.
 
-import rutaSeguraMap from "../assets/rutasegura-mapa.webp";
+import rsMap from "../assets/capturas/rutasegura-mapa.webp";
+import rsRoutes from "../assets/capturas/rutasegura-rutas.webp";
+import rsDark from "../assets/capturas/rutasegura-oscuro.webp";
 import kuniBoard from "../assets/capturas/kuni-tablero.webp";
 import kuniRecord from "../assets/capturas/kuni-expediente.webp";
 import kuniList from "../assets/capturas/kuni-censo.webp";
@@ -31,6 +33,13 @@ export const projects = [
     team: { es: "Equipo de 4 · hackathon de 8 horas", en: "Team of 4 · 8-hour hackathon" },
     role: { es: "Front-end y UX móvil", en: "Front end and mobile UX" },
     commits: 64,
+    accent: "249 145 50",
+    // Fuente: data/routes.json, duración del hackathon y commits propios.
+    stats: [
+      { value: "13", label: { es: "rutas de Morelia", en: "Morelia routes" } },
+      { value: "8", label: { es: "horas de hackathon", en: "hackathon hours" } },
+      { value: "64", label: { es: "commits propios", en: "commits of my own" } },
+    ],
     summary: {
       es: "Aplicación web de movilidad urbana para Morelia: mapa con rutas de transporte, selector «¿A dónde vas?» y reportes de incidentes.",
       en: "Urban mobility web app for Morelia: a map with transit routes, a “Where are you going?” selector and incident reports.",
@@ -38,11 +47,13 @@ export const projects = [
     stack: ["Next.js", "Supabase", "MapLibre / Mapbox", "Turf"],
     demo: "https://movilidadurbanaitm.vercel.app/morelia",
     code: "https://github.com/EnrMar17/Hackapony",
-    image: rutaSeguraMap,
-    imageAlt: {
-      es: "Mapa de Morelia en RutaSegura con dos rutas de transporte, sus unidades y los botones «¿A dónde vas?» y «Qué está pasando».",
-      en: "RutaSegura map of Morelia with two transit routes, their vehicles and the “Where are you going?” and “What's happening” buttons.",
-    },
+    phone: true,
+    credit: { es: "Demo pública. Mapa © Mapbox © OpenStreetMap.", en: "Public demo. Map © Mapbox © OpenStreetMap." },
+    shots: [
+      { src: rsMap, alt: { es: "Mapa de Morelia con dos rutas y sus unidades", en: "Map of Morelia with two routes and their vehicles" } },
+      { src: rsRoutes, alt: { es: "Selector con las 13 rutas", en: "Selector with the 13 routes" } },
+      { src: rsDark, alt: { es: "El mapa en modo oscuro", en: "The map in dark mode" } },
+    ],
     case: {
       // TODO(paulo): confirma el planteamiento exacto del reto de HackaPony 2026.
       problem: {
@@ -73,6 +84,7 @@ export const projects = [
     team: null,
     role: { es: "Full-stack", en: "Full stack" },
     commits: 14,
+    accent: "70 130 200",
     summary: {
       es: "Plataforma para gestionar convocatorias de proyectos: registro de equipos e instituciones, evaluación por jueces con rúbricas y reconocimientos en PDF con QR verificable.",
       en: "Platform to manage project calls: team and institution registration, judge evaluation with rubrics, and PDF certificates with a verifiable QR code.",
@@ -115,6 +127,12 @@ export const projects = [
     team: null,
     role: { es: "Full-stack: dominio, pruebas y ML", en: "Full stack: domain, tests and ML" },
     commits: 24,
+    accent: "56 160 220",
+    stats: [
+      { value: "17", label: { es: "variables en el modelo", en: "variables in the model" } },
+      { value: "15", label: { es: "commits de pruebas", en: "test commits" } },
+      { value: "24", label: { es: "commits propios", en: "commits of my own" } },
+    ],
     summary: {
       es: "Plataforma de monitoreo remoto de pacientes con diabetes o hipertensión: seguimiento de medicación, mediciones y citas por mensajería, y un tablero clínico con reglas explicables.",
       en: "Remote monitoring platform for patients with diabetes or hypertension: medication, measurement and appointment follow-up by messaging, plus a clinical dashboard with explainable rules.",
@@ -158,6 +176,13 @@ export const projects = [
     role: { es: "Front-end: revisión, carga y accesibilidad", en: "Front end: review, upload and accessibility" },
     // Commits propios sin merges en TonyMed12/gestor-cfdi, al 21 dic 2026.
     commits: 8,
+    accent: "24 160 118",
+    // Fuente: scripts/clave-prod-serv.json y supabase/69-reglas-de-fabrica.sql del repo; los dos primeros son del equipo.
+    stats: [
+      { value: "52,513", label: { es: "claves del SAT en catálogo", en: "SAT codes in the catalog" } },
+      { value: "506", label: { es: "reglas de clasificación", en: "classification rules" } },
+      { value: "8", label: { es: "commits propios", en: "commits of my own" } },
+    ],
     summary: {
       es: "Aplicación web para despachos contables: lee y valida facturas electrónicas mexicanas (CFDI), propone su clasificación y resume cada periodo. La decisión final siempre es del contador.",
       en: "Web app for accounting firms: it reads and validates Mexican electronic invoices (CFDI), suggests how to classify them and summarizes each period. The accountant always makes the final decision.",
@@ -198,6 +223,7 @@ export const projects = [
     team: null,
     role: { es: "Front-end y cifrado AES-256-GCM", en: "Front end and AES-256-GCM encryption" },
     commits: 18,
+    accent: "217 119 60",
     summary: {
       es: "Plataforma web para gestionar adopciones de mascotas: catálogo, solicitudes, citas, seguimiento posterior y panel administrativo.",
       en: "Web platform to manage pet adoptions: catalog, requests, appointments, post-adoption follow-up and an admin panel.",
