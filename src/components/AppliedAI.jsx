@@ -1,5 +1,9 @@
 import Gallery from "./Gallery";
 import { Stack } from "./ProjectParts";
+import Card from "./fx/Card";
+import CountUp from "./fx/CountUp";
+import NeuralNet from "./fx/NeuralNet";
+import Reveal from "./fx/Reveal";
 import Section from "./ui/Section";
 import { useLang } from "../context/LanguageContext";
 import { applied } from "../data/profile";
@@ -16,28 +20,41 @@ export default function AppliedAI() {
         "Models placed inside applications someone can use, with their limits in plain view."
       )}
     >
-      <article className="grid gap-8 bg-cantera-300 p-6 text-ink-950 sm:p-10 md:grid-cols-[3fr,2fr] md:gap-12">
-        <div>
-          <h3 className="display text-3xl md:text-4xl">{lead.title}</h3>
-          <p className="mt-1">{tr("Proyecto del Tecnológico de Morelia", "Tecnológico de Morelia project")}, {tr(lead.date)}</p>
-          <p className="mb-5 mt-4 text-lg leading-relaxed">{tr(lead.summary)}</p>
-          <Stack items={lead.stack} />
-        </div>
-        <dl className="flex flex-col justify-center gap-6">
-          {lead.facts.map((f) => (
-            <div key={f.label.es} className="flex flex-col-reverse">
-              <dt className="max-w-[16rem]">{tr(f.label)}</dt>
-              <dd className="display text-5xl">{tr(f.value)}</dd>
+      <Reveal as="article" from="zoom">
+        <Card className="overflow-hidden">
+          <div className="grid items-center lg:grid-cols-[1.1fr,1fr]">
+            <div className="p-6 sm:p-10">
+              <h3 className="display text-4xl md:text-5xl">{lead.title}</h3>
+              <p className="mt-2 text-ink-600 dark:text-ink-400">{tr("Proyecto del Tecnológico de Morelia", "Tecnológico de Morelia project")}, {tr(lead.date)}</p>
+              <p className="mb-5 mt-4 text-lg leading-relaxed">{tr(lead.summary)}</p>
+              <Stack items={lead.stack} />
             </div>
-          ))}
-        </dl>
-      </article>
+            <div className="p-6 sm:p-10 lg:pl-0">
+              <NeuralNet className="h-auto w-full" />
+            </div>
+          </div>
+          <dl className="grid border-t border-ink-200 dark:border-ink-800 sm:grid-cols-2">
+            {lead.facts.map((f) => (
+              <div key={f.label.es} className="flex items-center gap-4 px-6 py-5 sm:px-10">
+                <dt className="max-w-[14rem] leading-snug text-ink-700 dark:text-ink-300">{tr(f.label)}</dt>
+                <dd className="display order-first text-5xl leading-none text-cantera-700 dark:text-cantera-300"><CountUp value={tr(f.value)} /></dd>
+              </div>
+            ))}
+          </dl>
+        </Card>
+      </Reveal>
 
-      <ul className="mt-14 grid gap-x-10 gap-y-14 md:grid-cols-2">
-        {items.map((it) => (
-          <li key={it.id} className={it.shots ? "" : "md:col-span-2"}>
-            {it.shots && <div className="mb-5"><Gallery demo={it.demo} shots={it.shots} name={tr(it.title)} /></div>}
-            <h3 className="text-xl font-semibold">{tr(it.title)}</h3>
+      <ul className="mt-8 grid gap-8 md:grid-cols-2">
+        {items.map((it, i) => (
+          <Reveal as="li" key={it.id} delay={(i % 2) * 0.12} className={it.shots ? "" : "md:col-span-2"}>
+            <Card className="h-full overflow-hidden">
+            {it.shots && (
+              <div className="bg-[radial-gradient(90%_80%_at_50%_40%,rgb(201_102_90/0.3),rgb(201_102_90/0.06)_75%)] px-6 pb-6 pt-14 sm:px-10">
+                <Gallery demo={it.demo} shots={it.shots} name={tr(it.title)} />
+              </div>
+            )}
+            <div className="p-6 sm:p-8">
+            <h3 className="display text-2xl">{tr(it.title)}</h3>
             <p className="mt-2 max-w-prose text-ink-700 dark:text-ink-300">{tr(it.text)}</p>
             {it.link && (
               <a
@@ -48,7 +65,9 @@ export default function AppliedAI() {
                 {tr(it.link.label)}
               </a>
             )}
-          </li>
+            </div>
+            </Card>
+          </Reveal>
         ))}
       </ul>
     </Section>
