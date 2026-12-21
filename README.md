@@ -1,10 +1,25 @@
 # Portafolio — Paulo César Pérez Martínez
 
-Portafolio individual desarrollado con **React + Vite** y **Tailwind CSS** .
+Portafolio personal desarrollado con **React**, **Vite** y **Tailwind CSS**.
 
-- **Proyecto destacado:** Projexus — plataforma para gestión de concursos escolares.
-- **Secciones:** inicio, proyectos, tecnologías y contacto.
-- **Tecnologías:** React, Vite, Tailwind, (y otras según la sección Tecnologías).
+🔗 **Demo:** https://portafolio-six-neon-39.vercel.app/
 
-🔗 Deploy: https://portafolio-six-neon-39.vercel.app/ 
-📦 Repo: https://github.com/Rudy-77/Portafolio
+## Secciones
+Inicio, proyectos, tecnologías y contacto.
+
+## Tecnologías
+React 19, Vite 7, Tailwind CSS 3 y ESLint. Desplegado en Vercel.
+
+## Cómo correrlo
+
+```bash
+git clone https://github.com/Rudy-77/Portafolio.git
+cd Portafolio
+npm install
+npm run dev
+```
+
+Otros comandos: `npm run build` (compila para producción), `npm run preview` (sirve la compilación) y `npm run lint`.
+
+## Contacto
+[LinkedIn](https://www.linkedin.com/in/paulo-c-p%C3%A9rez-mtz-34734b302/) · [GitHub](https://github.com/Rudy-77) · pau876171@gmail.com
