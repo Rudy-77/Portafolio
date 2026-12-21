@@ -12,7 +12,6 @@ export default function Education() {
         <SpotlightCard className="p-5 max-w-xl">
           <h3 className="font-semibold">{tr(education.degree)}</h3>
           <p className="mt-1 text-sm text-slate-700 dark:text-slate-300">{tr(education.school)}</p>
-          {/* TODO(paulo): agrega semestre o periodo. */}
           <p className="mt-3 text-sm text-slate-600 dark:text-slate-400">
             {tr(
               "Residencia profesional: 11 ene – 11 jun 2027, desarrollo web y de software.",

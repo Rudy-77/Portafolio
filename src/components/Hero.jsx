@@ -2,7 +2,7 @@ import Button from "./Button/Button";
 import { useLang } from "../context/LanguageContext";
 import { contacts } from "../data/profile";
 
-// TODO(paulo): cuando agregues public/cv.pdf, cambia HAS_CV a true para mostrar «Descargar CV».
+// El botón «Descargar CV» se muestra con HAS_CV en true; necesita el archivo public/cv.pdf.
 const HAS_CV = false;
 
 export default function Hero() {

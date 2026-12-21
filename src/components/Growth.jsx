@@ -37,7 +37,6 @@ export default function Growth() {
         "What I already use, what I'm learning, and what I want to learn during the residency."
       )}
     >
-      {/* TODO(paulo): confirma o ajusta estas tres listas (src/data/profile.js). */}
       <div className="grid gap-4 md:grid-cols-3">
         <Column title={tr("Lo que ya uso", "What I already use")} items={growth.using} />
         <Column title={tr("Lo que estoy aprendiendo", "What I'm learning")} items={growth.learning} delay={80} />

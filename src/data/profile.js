@@ -12,13 +12,12 @@ export const contacts = [
   },
 ];
 
-// TODO(paulo): confirma o ajusta esta lista.
+// TODO(paulo): confirma o ajusta estas tres listas.
 export const growth = {
   using: ["React", "Next.js", "TypeScript", "Tailwind CSS", "Java", "Spring Boot", "PostgreSQL", "Supabase", "Vitest", "Python", "Git"],
   learning: [
     { es: "IA/ML con Keras, scikit-learn y ajuste fino con LoRA", en: "AI/ML with Keras, scikit-learn and LoRA fine-tuning" },
   ],
-  // TODO(paulo): confirma esta lista.
   residency: [
     { es: "Pruebas", en: "Testing" },
     { es: "CI/CD", en: "CI/CD" },
@@ -27,7 +26,6 @@ export const growth = {
   ],
 };
 
-// TODO(paulo): agrega semestre o periodo y promedio si quieres mostrarlos.
 export const education = {
   degree: { es: "Ingeniería en Sistemas Computacionales", en: "B.Sc. in Computer Systems Engineering" },
   school: { es: "Instituto Tecnológico de Morelia", en: "Instituto Tecnológico de Morelia" },
