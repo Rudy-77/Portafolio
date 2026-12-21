@@ -1,4 +1,5 @@
 import * as M from "motion/react-m";
+import { PortraitArch } from "./Aqueduct";
 import Arcade from "./Arcade";
 import Button from "./Button/Button";
 import { useLang } from "../context/LanguageContext";
@@ -48,21 +49,19 @@ export default function Hero() {
           </div>
         </div>
 
-        {/* El arco del retrato se apoya en la arquería: mismo color, una sola pieza. */}
-        <div className="arch relative mx-auto -mb-px w-64 bg-cantera-300 px-5 pt-5 lg:w-80">
-          <div className="arch flex h-72 items-end overflow-hidden bg-cantera-100 lg:h-[22rem]">
-            <M.img
-              src={photo}
-              alt={tr("Retrato de Paulo César Pérez Martínez", "Portrait of Paulo César Pérez Martínez")}
-              width="268"
-              height="250"
-              className="w-full max-w-none mix-blend-multiply"
-              initial={{ y: "60%" }}
-              animate={{ y: 0 }}
-              transition={{ duration: 1, delay: 0.1, ease: [0.22, 1, 0.36, 1] }}
-            />
-          </div>
-        </div>
+        {/* El arco del retrato se apoya en el acueducto. */}
+        <PortraitArch className="mx-auto w-64 lg:w-80">
+          <M.img
+            src={photo}
+            alt={tr("Retrato de Paulo César Pérez Martínez", "Portrait of Paulo César Pérez Martínez")}
+            width="268"
+            height="250"
+            className="w-full max-w-none mix-blend-multiply"
+            initial={{ y: "60%" }}
+            animate={{ y: 0 }}
+            transition={{ duration: 1, delay: 0.1, ease: [0.22, 1, 0.36, 1] }}
+          />
+        </PortraitArch>
       </div>
       <Arcade />
     </section>
