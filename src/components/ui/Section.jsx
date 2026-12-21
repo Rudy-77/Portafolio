@@ -1,15 +1,11 @@
-import Reveal from "./Reveal";
-
-export default function Section({ id, title, intro, children }) {
+export default function Section({ id, title, intro, className = "py-16 md:py-24", children }) {
   return (
-    <section id={id} aria-labelledby={`${id}-title`} className="py-12 md:py-16">
-      <Reveal>
-        <h2 id={`${id}-title`} className="text-2xl md:text-3xl font-bold tracking-tight">
-          {title}
-        </h2>
-        {intro ? <p className="mt-2 max-w-2xl text-ink-600 dark:text-ink-400">{intro}</p> : null}
-      </Reveal>
-      <div className="mt-8">{children}</div>
+    <section id={id} aria-labelledby={`${id}-title`} className={className}>
+      <h2 id={`${id}-title`} className="display text-4xl md:text-5xl">
+        {title}
+      </h2>
+      {intro ? <p className="mt-3 max-w-2xl text-lg text-ink-600 dark:text-ink-300">{intro}</p> : null}
+      <div className="mt-10">{children}</div>
     </section>
   );
 }
