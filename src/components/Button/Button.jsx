@@ -4,12 +4,12 @@ function cn(...classes) {
 
 const variants = {
   primary:
-    "bg-sky-700 text-white hover:bg-sky-800 dark:bg-sky-300 dark:text-slate-950 dark:hover:bg-sky-200",
+    "bg-cantera-700 text-white hover:bg-cantera-800 dark:bg-cantera-300 dark:text-ink-950 dark:hover:bg-cantera-200",
   secondary:
-    "border border-slate-300 bg-white text-slate-900 hover:bg-slate-100 dark:border-slate-700 dark:bg-slate-900 dark:text-slate-100 dark:hover:bg-slate-800",
+    "border border-ink-300 bg-white text-ink-900 hover:bg-ink-100 dark:border-ink-700 dark:bg-ink-900 dark:text-ink-100 dark:hover:bg-ink-800",
   ghost:
-    "bg-transparent text-slate-800 hover:bg-slate-200 dark:text-slate-200 dark:hover:bg-slate-800",
-  link: "bg-transparent text-sky-800 hover:underline px-0 py-0 dark:text-sky-300",
+    "bg-transparent text-ink-800 hover:bg-ink-200 dark:text-ink-200 dark:hover:bg-ink-800",
+  link: "bg-transparent text-cantera-800 hover:underline px-0 py-0 dark:text-cantera-300",
 };
 
 const sizes = {

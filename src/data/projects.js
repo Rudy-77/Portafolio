@@ -1,10 +1,30 @@
 // Datos de los proyectos. Cada texto visible es { es, en }.
 // Los commits son commits propios, sin merges (dato proporcionado por Paulo).
+// `featured` marca los proyectos destacados.
 // Lo que no está verificado queda como TODO(paulo) con un texto neutro.
+
+import rsMap from "../assets/capturas/rutasegura-mapa.webp";
+import rsRoutes from "../assets/capturas/rutasegura-rutas.webp";
+import rsDark from "../assets/capturas/rutasegura-oscuro.webp";
+import kuniBoard from "../assets/capturas/kuni-tablero.webp";
+import kuniRecord from "../assets/capturas/kuni-expediente.webp";
+import kuniList from "../assets/capturas/kuni-censo.webp";
+import cfdiReview from "../assets/capturas/cfdi-revision.webp";
+import cfdiHome from "../assets/capturas/cfdi-tablero.webp";
+import cfdiQueue from "../assets/capturas/cfdi-bandeja.webp";
+import pxStats from "../assets/capturas/projexus-estadisticas.webp";
+import pxProjects from "../assets/capturas/projexus-proyectos.webp";
+import pxCalls from "../assets/capturas/projexus-convocatorias.webp";
+import caamCatalog from "../assets/capturas/caam-catalogo.webp";
+import caamHome from "../assets/capturas/caam-inicio.webp";
+
+// `shots` son capturas propias de cada proyecto corriendo en local con datos ficticios.
+
 
 export const projects = [
   {
     id: "rutasegura",
+    featured: true,
     year: 2026,
     title: "RutaSegura ITM",
     period: { es: "nov 2026", en: "Nov 2026" },
@@ -13,6 +33,13 @@ export const projects = [
     team: { es: "Equipo de 4 · hackathon de 8 horas", en: "Team of 4 · 8-hour hackathon" },
     role: { es: "Front-end y UX móvil", en: "Front end and mobile UX" },
     commits: 64,
+    accent: "249 145 50",
+    // Fuente: data/routes.json, duración del hackathon y commits propios.
+    stats: [
+      { value: "13", label: { es: "rutas de Morelia", en: "Morelia routes" } },
+      { value: "8", label: { es: "horas de hackathon", en: "hackathon hours" } },
+      { value: "64", label: { es: "commits propios", en: "commits of my own" } },
+    ],
     summary: {
       es: "Aplicación web de movilidad urbana para Morelia: mapa con rutas de transporte, selector «¿A dónde vas?» y reportes de incidentes.",
       en: "Urban mobility web app for Morelia: a map with transit routes, a “Where are you going?” selector and incident reports.",
@@ -20,7 +47,13 @@ export const projects = [
     stack: ["Next.js", "Supabase", "MapLibre / Mapbox", "Turf"],
     demo: "https://movilidadurbanaitm.vercel.app/morelia",
     code: "https://github.com/EnrMar17/Hackapony",
-    image: null,
+    phone: true,
+    credit: { es: "Demo pública. Mapa © Mapbox © OpenStreetMap.", en: "Public demo. Map © Mapbox © OpenStreetMap." },
+    shots: [
+      { src: rsMap, alt: { es: "Mapa de Morelia con dos rutas y sus unidades", en: "Map of Morelia with two routes and their vehicles" } },
+      { src: rsRoutes, alt: { es: "Selector con las 13 rutas", en: "Selector with the 13 routes" } },
+      { src: rsDark, alt: { es: "El mapa en modo oscuro", en: "The map in dark mode" } },
+    ],
     case: {
       // TODO(paulo): confirma el planteamiento exacto del reto de HackaPony 2026.
       problem: {
@@ -51,6 +84,7 @@ export const projects = [
     team: null,
     role: { es: "Full-stack", en: "Full stack" },
     commits: 14,
+    accent: "70 130 200",
     summary: {
       es: "Plataforma para gestionar convocatorias de proyectos: registro de equipos e instituciones, evaluación por jueces con rúbricas y reconocimientos en PDF con QR verificable.",
       en: "Platform to manage project calls: team and institution registration, judge evaluation with rubrics, and PDF certificates with a verifiable QR code.",
@@ -58,11 +92,11 @@ export const projects = [
     stack: ["Spring Boot", "Next.js", "PostgreSQL"],
     demo: null,
     code: "https://github.com/TonyMed12/ProjeXus",
-    image: "/Projexus.jpg",
-    imageAlt: {
-      es: "Pantalla de inicio de sesión de ProjeXus con el logotipo y el formulario de correo y contraseña.",
-      en: "ProjeXus sign-in screen with the logo and the email and password form.",
-    },
+    shots: [
+      { src: pxStats, alt: { es: "Estadísticas generales del administrador", en: "Administrator statistics" } },
+      { src: pxProjects, alt: { es: "Lista de proyectos registrados", en: "List of registered projects" } },
+      { src: pxCalls, alt: { es: "Convocatorias abiertas para participantes", en: "Open calls for participants" } },
+    ],
     case: {
       problem: {
         es: "Gestionar convocatorias de proyectos de punta a punta: inscribir equipos e instituciones, evaluarlos con rúbricas y emitir reconocimientos verificables.",
@@ -85,6 +119,7 @@ export const projects = [
   },
   {
     id: "kuni",
+    featured: true,
     year: 2026,
     title: "Kuni",
     period: { es: "sep 2026", en: "Sep 2026" },
@@ -92,6 +127,12 @@ export const projects = [
     team: null,
     role: { es: "Full-stack: dominio, pruebas y ML", en: "Full stack: domain, tests and ML" },
     commits: 24,
+    accent: "56 160 220",
+    stats: [
+      { value: "17", label: { es: "variables en el modelo", en: "variables in the model" } },
+      { value: "15", label: { es: "commits de pruebas", en: "test commits" } },
+      { value: "24", label: { es: "commits propios", en: "commits of my own" } },
+    ],
     summary: {
       es: "Plataforma de monitoreo remoto de pacientes con diabetes o hipertensión: seguimiento de medicación, mediciones y citas por mensajería, y un tablero clínico con reglas explicables.",
       en: "Remote monitoring platform for patients with diabetes or hypertension: medication, measurement and appointment follow-up by messaging, plus a clinical dashboard with explainable rules.",
@@ -99,7 +140,11 @@ export const projects = [
     stack: ["Next.js", "TypeScript", "Supabase"],
     demo: null,
     code: "https://github.com/EnrMar17/Kuni",
-    image: null,
+    shots: [
+      { src: kuniBoard, alt: { es: "Tablero del consultorio con pacientes ordenados por prioridad", en: "Clinic dashboard with patients sorted by priority" } },
+      { src: kuniRecord, alt: { es: "Expediente con mediciones, motivos de prioridad y calendario de tomas", en: "Patient record with measurements, priority reasons and medication calendar" } },
+      { src: kuniList, alt: { es: "Censo clínico con filtros por prioridad", en: "Patient list with priority filters" } },
+    ],
     case: {
       problem: {
         es: "Dar seguimiento a pacientes crónicos en unidades de primer nivel de atención, priorizando a quien necesita revisión médica con reglas que se puedan explicar.",
@@ -121,6 +166,55 @@ export const projects = [
     },
   },
   {
+    id: "cfdi",
+    featured: true,
+    year: 2026,
+    title: { es: "Gestor de facturas CFDI", en: "CFDI invoice manager" },
+    period: { es: "dic 2026", en: "Dec 2026" },
+    context: { es: "Proyecto escolar en equipo", en: "Team school project" },
+    team: null,
+    role: { es: "Front-end: revisión, carga y accesibilidad", en: "Front end: review, upload and accessibility" },
+    // Commits propios sin merges en TonyMed12/gestor-cfdi, al 21 dic 2026.
+    commits: 8,
+    accent: "24 160 118",
+    // Fuente: scripts/clave-prod-serv.json y supabase/69-reglas-de-fabrica.sql del repo; los dos primeros son del equipo.
+    stats: [
+      { value: "52,513", label: { es: "claves del SAT en catálogo", en: "SAT codes in the catalog" } },
+      { value: "506", label: { es: "reglas de clasificación", en: "classification rules" } },
+      { value: "8", label: { es: "commits propios", en: "commits of my own" } },
+    ],
+    summary: {
+      es: "Aplicación web para despachos contables: lee y valida facturas electrónicas mexicanas (CFDI), propone su clasificación y resume cada periodo. La decisión final siempre es del contador.",
+      en: "Web app for accounting firms: it reads and validates Mexican electronic invoices (CFDI), suggests how to classify them and summarizes each period. The accountant always makes the final decision.",
+    },
+    stack: ["Next.js", "TypeScript", "Tailwind CSS", "Supabase"],
+    demo: null,
+    code: "https://github.com/TonyMed12/gestor-cfdi",
+    shots: [
+      { src: cfdiReview, alt: { es: "Revisión de una factura, con la confianza y el motivo de cada concepto", en: "Invoice review, with the confidence and reason for each item" } },
+      { src: cfdiHome, alt: { es: "Tablero con las facturas y documentos pendientes", en: "Dashboard with pending invoices and documents" } },
+      { src: cfdiQueue, alt: { es: "Bandeja de revisión ordenada por prioridad", en: "Review queue sorted by priority" } },
+    ],
+    case: {
+      problem: {
+        es: "Reunir las facturas de cada cliente de un despacho y revisarlas sin perder de vista por qué el sistema propone cada categoría.",
+        en: "Gather the invoices of each client of an accounting firm and review them without losing sight of why the system suggests each category.",
+      },
+      contribution: {
+        es: "8 commits propios en las pantallas. La revisión muestra la confianza, el motivo y la alternativa de cada concepto; la carga ya no cuenta como fallido un archivo guardado pero excluido o cancelado; el detalle aclara si una factura es gasto o ingreso del cliente, y los botones conservan su nombre accesible mientras cargan.",
+        en: "8 commits of my own on the screens. The review shows the confidence, reason and alternative for each item; uploads no longer count a saved but excluded or cancelled file as failed; the detail view states whether an invoice is an expense or income for the client, and buttons keep their accessible name while loading.",
+      },
+      result: {
+        es: "El contador ve en la misma pantalla la clasificación propuesta y las razones para aprobarla o corregirla.",
+        en: "The accountant sees the suggested classification and the reasons to approve or correct it on the same screen.",
+      },
+      note: {
+        es: "La lectura y validación de facturas, la clasificación y la base de datos fueron trabajo de mis compañeros. Yo entré en la etapa final, en las pantallas.",
+        en: "Invoice reading and validation, classification and the database were my teammates' work. I joined in the final stage, on the screens.",
+      },
+    },
+  },
+  {
     id: "caam",
     year: 2026,
     title: "Adopciones CAAM",
@@ -129,6 +223,7 @@ export const projects = [
     team: null,
     role: { es: "Front-end y cifrado AES-256-GCM", en: "Front end and AES-256-GCM encryption" },
     commits: 18,
+    accent: "217 119 60",
     summary: {
       es: "Plataforma web para gestionar adopciones de mascotas: catálogo, solicitudes, citas, seguimiento posterior y panel administrativo.",
       en: "Web platform to manage pet adoptions: catalog, requests, appointments, post-adoption follow-up and an admin panel.",
@@ -137,7 +232,10 @@ export const projects = [
     // https://caamorelia.vercel.app (campo «homepage» del repo) respondió 503, despliegue en pausa, el 21 dic 2026.
     demo: null,
     code: "https://github.com/TonyMed12/Adopciones-CAAM",
-    image: null,
+    shots: [
+      { src: caamCatalog, alt: { es: "Catálogo de mascotas disponibles", en: "Catalog of available pets" } },
+      { src: caamHome, alt: { es: "Página de inicio del Centro de Atención Animal", en: "Animal care center home page" } },
+    ],
     case: {
       problem: {
         es: "Ordenar el proceso de adopción del CAAM: del catálogo y la solicitud a la cita y el seguimiento.",
@@ -159,10 +257,31 @@ export const projects = [
     },
   },
   {
+    id: "lms",
+    year: 2025,
+    title: { es: "Inteligencia de negocios aplicada a un LMS", en: "Business intelligence applied to an LMS" },
+    period: { es: "may 2025", en: "May 2025" },
+    context: { es: "Feria de Proyectos de Investigación Tecnológica, 7.ª edición", en: "Technological Research Project Fair, 7th edition" },
+    award: { es: "1er lugar", en: "1st place" },
+    team: null,
+    // Fuente: CV y diploma del 23 de mayo de 2025.
+    role: { es: "Datos y dashboards", en: "Data and dashboards" },
+    commits: null,
+    summary: {
+      es: "Solución de inteligencia de negocios integrada en Moodle: procesa los datos que genera la plataforma y los muestra en dashboards para analizar el desempeño académico y apoyar decisiones.",
+      en: "Business intelligence solution integrated into Moodle: it processes the data the platform generates and shows it in dashboards to analyze academic performance and support decisions.",
+    },
+    stack: ["Moodle"],
+    demo: null,
+    code: null,
+    image: null,
+    case: null,
+  },
+  {
     id: "ia",
     year: 2026,
     title: "Inteligencia Artificial",
-    context: { es: "Coursework", en: "Coursework" },
+    context: { es: "Materia de la carrera", en: "Coursework" },
     team: null,
     role: { es: "Proyectos de la materia", en: "Course projects" },
     commits: null,

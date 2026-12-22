@@ -8,62 +8,179 @@
     scroll-padding-top: 7.5rem;
   }
   body {
-    @apply bg-slate-50 text-slate-900 antialiased dark:bg-slate-950 dark:text-slate-100;
+    @apply bg-ink-50 text-ink-900 antialiased dark:bg-ink-950 dark:text-ink-100;
   }
   :focus-visible {
-    @apply outline outline-2 outline-offset-2 outline-sky-700 dark:outline-sky-300;
+    @apply outline outline-2 outline-offset-2 outline-cantera-700 dark:outline-cantera-300;
   }
 }
 
-/* Aparición suave al hacer scroll */
-.reveal {
-  opacity: 0;
-  transform: translateY(14px);
-  transition: opacity 0.6s ease, transform 0.6s ease;
+/* Vano de arco: medio punto arriba y base recta */
+.arch {
+  border-radius: 9999px 9999px 0 0;
 }
-.reveal.is-visible {
-  opacity: 1;
-  transform: none;
+.display {
+  font-stretch: 82%;
+  font-weight: 750;
+  letter-spacing: -0.02em;
 }
 
-/* Foco sutil que sigue al cursor */
-.spot {
-  position: relative;
-  overflow: hidden;
+/* Resplandores del fondo */
+.sky-glow {
+  position: absolute;
+  width: 60vmax;
+  height: 60vmax;
+  border-radius: 9999px;
+  opacity: 0.5;
+  animation: drift 26s ease-in-out infinite alternate;
 }
-.spot::before {
+.sky-glow-a {
+  top: -25vmax;
+  right: -15vmax;
+  background: radial-gradient(closest-side, rgb(238 169 157 / 0.55), transparent);
+}
+.sky-glow-b {
+  bottom: -30vmax;
+  left: -20vmax;
+  background: radial-gradient(closest-side, rgb(163 174 211 / 0.6), transparent);
+  animation-duration: 34s;
+}
+.dark .sky-glow-a {
+  background: radial-gradient(closest-side, rgb(201 102 90 / 0.4), transparent);
+}
+.dark .sky-glow-b {
+  background: radial-gradient(closest-side, rgb(63 77 170 / 0.6), transparent);
+}
+@keyframes drift {
+  to { transform: translate(-6vmax, 8vmax) scale(1.15); }
+}
+
+/* Tarjeta de vidrio: borde y luz siguen al puntero */
+.glow-card {
+  --mx: 50%;
+  --my: 0px;
+  --tx: 0;
+  --ty: 0;
+  @apply relative rounded-3xl border border-ink-200 bg-white/80 dark:border-ink-800 dark:bg-[#111940]/85;
+}
+.glow-card::before {
+  content: "";
+  position: absolute;
+  inset: -1px;
+  border-radius: inherit;
+  padding: 1.5px;
+  background: radial-gradient(320px circle at var(--mx) var(--my), #eea99d, transparent 70%);
+  mask: linear-gradient(#000 0 0) content-box exclude, linear-gradient(#000 0 0);
+  opacity: 0;
+  transition: opacity 0.4s;
+  pointer-events: none;
+}
+.glow-card::after {
   content: "";
   position: absolute;
   inset: 0;
   border-radius: inherit;
-  pointer-events: none;
+  background: radial-gradient(420px circle at var(--mx) var(--my), rgb(238 169 157 / 0.12), transparent 70%);
   opacity: 0;
-  transition: opacity 0.3s ease;
-  background: radial-gradient(320px circle at var(--mx, 50%) var(--my, 50%), rgb(3 105 161 / 0.1), transparent 60%);
+  transition: opacity 0.4s;
+  pointer-events: none;
 }
-.dark .spot::before {
-  background: radial-gradient(320px circle at var(--mx, 50%) var(--my, 50%), rgb(125 211 252 / 0.1), transparent 60%);
+@media (hover: hover) {
+  .glow-card:hover::before,
+  .glow-card:hover::after { opacity: 1; }
+  .tilt {
+    transform: perspective(1100px) rotateY(calc(var(--tx) * 5deg)) rotateX(calc(var(--ty) * -4deg));
+    transition: transform 0.35s ease-out;
+  }
 }
-.spot:hover::before {
-  opacity: 1;
+
+/* Cursor de la línea que se escribe */
+.caret {
+  display: inline-block;
+  width: 0.09em;
+  height: 1em;
+  margin-left: 0.08em;
+  vertical-align: -0.12em;
+  background: currentColor;
+  animation: blink 1s steps(1) infinite;
 }
+.caret-colon { animation: blink 2s steps(1) infinite; }
+@keyframes blink { 50% { opacity: 0; } }
+
+/* Tecnologías que giran alrededor del retrato */
+.orbit { animation: turn 46s linear infinite; }
+.orbit-item { animation: turn 46s linear infinite reverse; }
+@keyframes turn { to { rotate: 360deg; } }
+
+/* Luz cálida de los vanos y destello que corre por el canal del acueducto */
+.lamp { animation: lamp 6s ease-in-out infinite; }
+@keyframes lamp { 50% { opacity: 0.72; } }
+.channel {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 22rem;
+  height: 4px;
+  border-radius: 9999px;
+  background: linear-gradient(90deg, transparent, #ffe2b8, #fff);
+  box-shadow: 0 0 18px 2px rgb(255 197 143 / 0.7);
+  transform: translateX(-24rem);
+  animation: channel 9s 2.2s linear infinite;
+}
+@keyframes channel { to { transform: translateX(105vw); } }
+
+/* Cintas */
+.marquee {
+  display: flex;
+  overflow: hidden;
+  mask-image: linear-gradient(90deg, transparent, #000 12%, #000 88%, transparent);
+}
+.marquee-track {
+  display: flex;
+  flex-shrink: 0;
+  align-items: center;
+  min-width: 100%;
+  animation: marquee linear infinite;
+}
+.marquee:hover .marquee-track { animation-play-state: paused; }
+@keyframes marquee { to { transform: translateX(-100%); } }
+.outline-text {
+  color: transparent;
+  -webkit-text-stroke: 1.5px #c9665a;
+}
+.dark .outline-text { -webkit-text-stroke-color: #eea99d; }
+
+/* Señales de la red neuronal */
+.signal {
+  stroke-dasharray: 0.16 1.2;
+  stroke-dashoffset: 0.17;
+  animation: signal 2.8s linear infinite both;
+}
+@keyframes signal { 45%, 100% { stroke-dashoffset: -1.02; } }
+.neuron { animation: neuron 2.8s ease-in-out infinite; }
+@keyframes neuron { 10% { fill: #eea99d; } 35% { fill: inherit; } }
+
+/* Punto que late */
+.ping::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: 9999px;
+  background: currentColor;
+  animation: ping 2s ease-out infinite;
+}
+@keyframes ping { to { transform: scale(2.8); opacity: 0; } }
 
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;
   }
-  .reveal {
-    opacity: 1;
-    transform: none;
-    transition: none;
-  }
-  .spot::before {
-    display: none;
-  }
   *,
   *::before,
   *::after {
-    animation-duration: 0.01ms !important;
+    animation: none !important;
     transition-duration: 0.01ms !important;
   }
+  .channel { display: none; }
+  .tilt { transform: none; }
 }
